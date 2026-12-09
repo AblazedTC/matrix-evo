@@ -1,0 +1,233 @@
+// EVOWALK - Section 10.2 random walks.  A = transition matrix: column j holds the
+// probabilities of walking from node j to each node (Colj(A) = T(ej)); p(t+1) = A p(t).
+Lbl M
+Menu("RANDOM WALKS (10.2)","BUILD A FROM THE RULES",1,"CHECK A, RULES IN WORDS",2,"P(T) = A^T P(0)",3,"TABLE P(0) ... P(T)",4,"FIRST T: PI(T) ≥ LEVEL",5,"LONG RUN (STEADY STATE)",6,"BACK",0)
+Lbl 1
+0→Z
+While not(Z)
+Input "NUMBER OF NODES (2-6)? ",Str1
+2→X:6→Y:prgmEVOINT
+End
+P→θ
+{θ,θ}→dim([I]):{θ,θ}→dim([J])
+Fill(0,[I]):Fill(1,[J])
+0→V
+For(T,1,θ)
+ClrHome
+Disp "FROM NODE "+toString(T)+" THE WALKER","MOVES TO WHICH NODES?","TYPE THEM, E.G. 246","(TYPE "+toString(T)+" TO STAY THERE)"
+0→Z
+While not(Z)
+Input "NODES? ",Str2
+length(Str2)>0→Z
+For(U,1,length(Str2))
+inString("123456",sub(Str2,U,1))→W
+If W=0 or W>θ:0→Z
+End
+End
+For(U,1,length(Str2))
+inString("123456",sub(Str2,U,1))→W
+ClrHome
+Disp "FROM NODE "+toString(T)+" TO NODE "+toString(W),"PROBABILITY? (ENTER =","EQUAL SHARE 1/"+toString(length(Str2))+")"
+0→Z
+While not(Z)
+Input "P? ",Str1
+If length(Str1)=0:Then
+1→P:length(Str2)→Q:1→Z
+Else
+prgmEVOENTRY
+If Z=2:1→V
+End
+End
+inString("123456",sub(Str2,U,1))→W
+[I](W,T)→R:[J](W,T)→S:1→O:prgmEVOFRAC
+P→[I](W,T):Q→[J](W,T)
+End
+End
+θ→M:θ→N
+1→Z:prgmEVOSAVE
+"TRANSITION MATRIX A"→Str0
+"COL J = FROM NODE J"→Str8
+"SAVED AS A   ENTER:OK"→Str7
+prgmEVODISP
+ClrHome
+Disp "NEXT: 2 CHECKS IT AND","WRITES THE RULES, 3-6 USE","A WITH A START NODE"
+Pause
+Goto M
+Lbl 2
+0→V:1→Z:prgmEVOLOAD
+If M≠N:Then
+ClrHome
+Disp "A TRANSITION MATRIX IS","SQUARE (ONE ROW AND ONE","COLUMN PER NODE)"
+Pause
+End
+If M≠N:Goto M
+ClrHome:0→ʟMXT(1)
+1→U
+For(C,1,N)
+"FROM "+toString(C)+":"→Str1
+0→X:1→Y
+For(K,1,M)
+If [I](K,C)<0 or [I](K,C)>[J](K,C):0→U
+If [I](K,C)≠0:Then
+[I](K,C)→P:[J](K,C)→Q:X→R:Y→S:1→O:prgmEVOFRAC
+P→X:Q→Y
+[I](K,C)→P:[J](K,C)→Q:prgmEVOFMT
+If K=C:Str1+" STAY ("+Str9+")"→Str1
+If K≠C:Str1+" TO "+toString(K)+" ("+Str9+")"→Str1
+End
+End
+Str1→Str9:prgmEVOTXT
+If X≠1 or Y≠1:Then
+0→U
+X→P:Y→Q:prgmEVOFMT
+"  COLUMN SUM = "+Str9+", NOT 1"→Str9:prgmEVOTXT
+End
+If [I](C,C)=1 and [J](C,C)=1:Then
+"  NODE "+toString(C)+" IS ABSORBING"→Str9:prgmEVOTXT
+End
+End
+If U:Then
+"A IS A TRANSITION MATRIX:"→Str9:prgmEVOTXT
+"ENTRIES IN [0,1], EVERY"→Str9:prgmEVOTXT
+"COLUMN SUMS TO 1"→Str9:prgmEVOTXT
+Else
+"NOT A TRANSITION MATRIX"→Str9:prgmEVOTXT
+"(NEED ENTRIES IN [0,1] AND"→Str9:prgmEVOTXT
+"COLUMN SUMS 1)"→Str9:prgmEVOTXT
+End
+If V:Then
+"(APPROXIMATE)"→Str9:prgmEVOTXT
+End
+Pause
+Goto M
+Lbl 3
+prgmEVOWP0
+If not(Z):Goto M
+0→Z
+While not(Z)
+Input "TIME T (0-99)? ",Str1
+0→X:99→Y:prgmEVOINT
+End
+P→T
+0→V
+For(U,1,T)
+prgmEVOWSTP
+End
+5→Z:prgmEVOLOAD
+prgmEVOWSHW
+"P("+toString(T)+") = A^"+toString(T)+"P(0)"→Str0
+"ENTRY I = CHANCE AT NODE I"→Str8
+prgmEVORES
+Goto M
+Lbl 4
+prgmEVOWP0
+If not(Z):Goto M
+0→Z
+While not(Z)
+Input "UP TO TIME T (0-99)? ",Str1
+0→X:99→Y:prgmEVOINT
+End
+P→T
+0→V
+ClrHome:0→ʟMXT(1)
+"PI(T) FOR NODES 1-"+toString(ʟMXO(1))+":"→Str9:prgmEVOTXT
+For(U,0,T)
+If U:prgmEVOWSTP
+"T="+toString(U)+":"→Str1
+For(K,1,ʟMXO(1))
+Str1+" "+toString(round(ʟMXO(2+2K)/ʟMXO(3+2K),3))→Str1
+End
+Str1→Str9:prgmEVOTXT
+End
+If V:Then
+"(APPROXIMATE)"→Str9:prgmEVOTXT
+End
+Pause
+Goto M
+Lbl 5
+prgmEVOWP0
+If not(Z):Goto M
+0→Z
+While not(Z)
+Input "WHICH NODE? ",Str1
+1→X:ʟMXO(1)→Y:prgmEVOINT
+End
+P→θ
+ClrHome
+Disp "LEVEL, E.G. .9 FOR 90 PERCENT","(0 = FIRST TIME THE","WALKER CAN BE THERE)"
+0→Z
+While not(Z)
+Input "LEVEL? ",Str1
+prgmEVOENTRY
+If Z and (P<0 or P>Q):0→Z
+End
+P/Q→U
+0→T:0→V
+ʟMXO(2+2θ)/ʟMXO(3+2θ)→X
+While T<200 and ((U=0 and X=0) or (U>0 and X<U))
+T+1→T
+prgmEVOWSTP
+ʟMXO(2+2θ)/ʟMXO(3+2θ)→X
+End
+5→Z:prgmEVOLOAD
+ClrHome
+If (U=0 and X=0) or (U>0 and X<U):Then
+Disp "NOT REACHED BY T = 200"
+Pause
+End
+If (U=0 and X=0) or (U>0 and X<U):Goto M
+[I](θ,1)→P:[J](θ,1)→Q:prgmEVOFMT
+If U=0:Disp "SHORTEST TIME TO REACH","NODE "+toString(θ)+": T = "+toString(T),"CHANCE OF BEING THERE","THEN: P"+toString(θ)+"("+toString(T)+") = "+Str9
+If U>0:Disp "EARLIEST TIME WITH","P"+toString(θ)+"(T) ≥ "+toString(U)+":","T = "+toString(T),"P"+toString(θ)+"("+toString(T)+") = "+Str9
+If Q≠1:Disp " = "+toString(round(P/Q,4))
+Disp "(ONE STEP = ONE TIME UNIT)"
+Pause
+prgmEVOWSHW
+"P("+toString(T)+") = A^"+toString(T)+"P(0)"→Str0
+"ENTRY I = CHANCE AT NODE I"→Str8
+prgmEVORES
+Goto M
+Lbl 6
+0→V:1→Z:prgmEVOLOAD
+If M≠N:Then
+ClrHome
+Disp "A MUST BE THE SQUARE","TRANSITION MATRIX"
+Pause
+End
+If M≠N:Goto M
+N→θ
+{θ+1,θ+1}→dim([I]):{θ+1,θ+1}→dim([J])
+For(I,1,θ)
+[I](I,I)→P:[J](I,I)→Q:1→R:1→S:2→O:prgmEVOFRAC
+P→[I](I,I):Q→[J](I,I)
+0→[I](I,θ+1):1→[J](I,θ+1)
+End
+For(J,1,θ+1)
+1→[I](θ+1,J):1→[J](θ+1,J)
+End
+θ+1→M:θ+1→N:θ→E:2→F:0→L
+prgmEVOROW
+ʟMXA(1)→θ
+ClrHome
+Disp "STEADY STATE P: AP = P","(SOLVE (A-I)P = 0) WITH","P1+...+PN = 1"
+If U=θ and [I](θ+1,θ+1)≠0:Then
+Disp "NO SOLUTION: A IS NOT A","TRANSITION MATRIX","(MENU 2 CHECKS IT)"
+Pause
+End
+If U=θ and [I](θ+1,θ+1)≠0:Goto M
+If U<θ:Then
+Disp "NOT UNIQUE: THE LONG RUN","DEPENDS ON THE START (E.G.","SEVERAL ABSORBING NODES).","USE P(T) WITH A LARGE T"
+Pause
+End
+If U<θ:Goto M
+Disp "P(T) APPROACHES IT FOR","MOST WALKS (NOT FOR A","CYCLE LIKE 1>2>3>4>1)"
+Pause
+θ→E:1→D:prgmEVONUL
+[G]→[I]:[H]→[J]:θ→M:1→N
+{θ,1}→dim([I]):{θ,1}→dim([J])
+0→T
+"STEADY STATE (LONG RUN)"→Str0
+"AP = P, ENTRIES SUM TO 1"→Str8
+prgmEVORES
+Goto M
+Lbl 0

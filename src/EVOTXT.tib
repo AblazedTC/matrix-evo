@@ -1,0 +1,27 @@
+// EVOTXT - add the text in Str9 to a text screen, wrapped at 30 columns (after a
+// space, "+", "," or ")" when one is near the end of the line).
+// ʟMXT(1) counts the lines on the screen: when 9 are shown it pauses (ENTER) and
+// clears.  Start a screen with ClrHome:0→ʟMXT(1) and end it with Pause.
+// Clobbers: Str9 ʟMXT(2)
+While length(Str9)>30
+30→ʟMXT(2)
+While ʟMXT(2)>16 and not(inString(" +,)",sub(Str9,ʟMXT(2),1)))
+ʟMXT(2)-1→ʟMXT(2)
+End
+If ʟMXT(2)=16:30→ʟMXT(2)
+If ʟMXT(1)≥9:Then
+Pause
+ClrHome
+0→ʟMXT(1)
+End
+Disp sub(Str9,1,ʟMXT(2))
+ʟMXT(1)+1→ʟMXT(1)
+sub(Str9,ʟMXT(2)+1,length(Str9)-ʟMXT(2))→Str9
+End
+If ʟMXT(1)≥9:Then
+Pause
+ClrHome
+0→ʟMXT(1)
+End
+Disp Str9
+ʟMXT(1)+1→ʟMXT(1)

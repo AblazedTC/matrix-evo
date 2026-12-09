@@ -1,0 +1,17 @@
+// EVOORTC - are columns 1..E of [I]/[J] a nonzero orthogonal set?  U=1 yes.
+// If not, explains why the orthogonal-basis formula does not apply and pauses.
+// Clobbers: A B K O P Q R S X Y G H
+1→U
+For(A,1,E)
+A→B:prgmEVOCD
+If P=0:0→U
+For(B,A+1,E)
+prgmEVOCD
+If P≠0:0→U
+End
+End
+If not(U):Then
+ClrHome
+Disp "COLUMNS OF A ARE NOT A","NONZERO ORTHOGONAL SET, SO","CI=(X.VI)/(VI.VI) DOES NOT","APPLY. USE SUBSPACES >","COORDINATES [X]B, OR RUN","GRAM-SCHMIDT FIRST"
+Pause
+End

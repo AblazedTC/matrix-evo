@@ -3,24 +3,27 @@
 **Exact-fraction linear algebra for the TI-84 Evo, written in native TI-BASIC.**
 
 Row reduction with step-by-step replay, matrix algebra, vectors, linear systems and
-the four fundamental subspaces, plus vector spaces and linear transformations, covering Chapters 1–6 of a first
-linear algebra course (47 core capabilities). No Python app, no jailbreak, no network: just programs you launch
+the four fundamental subspaces, plus vector spaces, linear transformations and orthogonality, covering Chapters 1–6
+and 9 of a first linear algebra course. Exam-style write-ups (equivalent system, solution set, "is T linear?",
+FTLA dimensions, Gram-Schmidt with every coefficient) and 55 built-in study guides that say how to answer each kind
+of exam question. No Python app, no jailbreak, no network: just programs you launch
 from `PRGM`.
 
 ```text
-MATRIX EVO 1.0              RREF STEP 2/3
-1:ROW REDUCTION             R1=R1-2R2
+MATRIX EVO 1.1              RREF STEP 2/3
+1:ROW REDUCTION             -R1+R2>R2
 2:MATRIX ALGEBRA               1   0  -1
 3:VECTOR TOOLS                 0   1   2
 4:LINEAR SYSTEMS
 5:SUBSPACES
 6:MATRIX EDITOR
-7:SETTINGS                  ENTER:NEXT  CLEAR:SKIP
-8:EXIT
+7:LINEAR TRANSFORMS
+8:CH 9, RANDOM WALKS
+9:GUIDES, SETTINGS, EXIT    ENTER:NEXT  CLEAR:SKIP
 ```
 
-> **Status: beta.** Built and tested on a computer (file-format validation plus 76
-> simulator tests). Running on a real TI-84 Evo has started: the `EVOTEST` device check
+> **Status: beta.** Built and tested on a computer (file-format validation plus 111
+> simulator tests, including every question of three past exams). Running on a real TI-84 Evo has started: the `EVOTEST` device check
 > passes its six command checks. The screen, menu and key-code checks and full
 > menu testing on the device are still in progress. See
 > [docs/COMPATIBILITY.txt](docs/COMPATIBILITY.txt). Bug reports are welcome.
@@ -42,6 +45,19 @@ MATRIX EVO 1.0              RREF STEP 2/3
 - **Linear transformations (Ch. 6):** image T(x), range and kernel, onto / one-to-one /
   invertible, image of a line, composition, standard matrices (rotation, reflection and
   projection onto a line, dilation, shear), similarity C⁻¹AC
+- **Orthogonality (Ch. 9):** orthogonal/orthonormal set test, normalize (exact square roots such as
+  `SQRT(3)`), coordinates in an orthogonal basis, projection onto a line or subspace with x = xH + z and the
+  distance, Gram-Schmidt with every coefficient (plus a whole-number scaled basis), H⊥, least squares
+- **Random walks (10.2):** build the transition matrix from the walk rules, check it and write the rules
+  in words (absorbing nodes), p(t) = Aᵗp(0) exactly with the most likely node, a table of p(0) … p(t), the
+  earliest t with pᵢ(t) ≥ a level (or the shortest time to reach a node), the long-run steady state
+- **Exam write-ups:** RREF steps in class notation (`-4R1+R2>R2`), the equivalent system and solution set of
+  a system in words (`X1 = 100+T`, vector form, how many solutions, and the range of T that keeps flows ≥ 0),
+  outcomes for every b, row/column vectors, Ax two ways, parallel/orthogonal/neither, PQ vs RS,
+  "is T linear?" from input/output data (with the standard matrix when it is), AB vs BA, FTLA dimensions
+- **Study guides:** 61 topics in 9 groups (systems, vectors, matrices, subspaces/FTLA, vector spaces,
+  transformations, Chapter 9, random walks, exam tips) with methods, answer templates and the menu path to the tool.
+  Printable copy: [docs/STUDY_GUIDE.md](docs/STUDY_GUIDE.md)
 - **Exact answers:** fractions such as `3/2` and `-1/2`, never guessed from decimals.
   If a number would exceed 10¹⁰, or you enter `√(2)`, the result is clearly marked
   `APPROX`.
@@ -71,7 +87,8 @@ Requires Node.js 18+ and Python 3.10+; nothing to install.
 
 ```sh
 node tools/build.mjs            # src/*.tib -> dist/*.8xp2 (+ SHA256SUMS)
-python tests/test_matrix_evo.py # 76 tests, ~15 s
+python tests/test_matrix_evo.py # 111 tests, ~1 min
+python tools/gen_guides.py      # after editing guides/guides.txt
 node tools/build.mjs --zip      # release/MATRIX_EVO_RELEASE.zip
 ```
 
@@ -84,7 +101,8 @@ fails if:
 ### Repository layout
 
 ```text
-src/*.tib            TI-BASIC source, one file per program (52 programs)
+src/*.tib            TI-BASIC source, one file per program (83 programs)
+guides/guides.txt    study-guide text; tools/gen_guides.py makes src/EVOG*.tib and docs/STUDY_GUIDE.md
 tools/build.mjs      tokenizer/packager with validation
 tools/tivars/        tivars_lib_cpp (Evo branch) compiled to WebAssembly, MIT
 tools/tibsim.py      TI-BASIC subset simulator used by the tests

@@ -1,0 +1,7 @@
+// EVOWSTP - one time step of a random walk: p = A p, with p in ʟMXO (slot format).
+// Clobbers: C I J K M N O P Q R S X Y Z G H [G] [H] [I] [J] ʟMXW
+1→Z:prgmEVOLOAD
+ʟMXO→ʟMXW
+prgmEVOMUL
+0→Z:prgmEVOSAVE
+ʟMXW→ʟMXO

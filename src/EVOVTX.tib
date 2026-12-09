@@ -1,0 +1,10 @@
+// EVOVTX - Str7 = column C of the workspace [I]/[J] (M rows) as text "(1,-2/3,0)"
+// Clobbers: K P Q Str9
+"("→Str7
+For(K,1,M)
+[I](K,C)→P:[J](K,C)→Q:prgmEVOFMT
+If P<0:"-"+sub(Str9,2,length(Str9)-1)→Str9
+Str7+Str9→Str7
+If K<M:Str7+","→Str7
+End
+Str7+")"→Str7

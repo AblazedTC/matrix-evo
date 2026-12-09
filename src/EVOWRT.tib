@@ -1,0 +1,156 @@
+// EVOWRT - exam write-up of a linear system: the augmented matrix, its RREF, the
+// equivalent system, the solution set (each variable, then vector form), how many
+// solutions, and for one free variable the range that keeps every x_j ≥ 0 (flows).
+// The solution [P V1 V2 ...] is saved as R, as in SOLVE.
+Menu("SYSTEM WRITE-UP","[A:B] A=COEFFS, B=RHS",1,"A = AUGMENTED MATRIX",2,"BACK",0)
+Lbl 1
+0→Y:prgmEVOAUG
+If W or N-ʟMXA(2)≠1:Then
+ClrHome
+Disp "B MUST BE ONE COLUMN","WITH AS MANY ROWS AS A"
+Pause
+Return
+End
+Goto W
+Lbl 2
+0→V:1→Z:prgmEVOLOAD
+If N<2:Then
+ClrHome
+Disp "THE AUGMENTED MATRIX NEEDS","AT LEAST 2 COLUMNS"
+Pause
+Return
+End
+Lbl W
+"AUGMENTED MATRIX"→Str0
+toString(M)+" EQUATIONS, "+toString(N-1)+" UNKNOWNS"→Str8
+"ENTER:RREF"→Str7
+prgmEVODISP
+2→F:N→E:ʟMXSET(1)→L:"RREF"→Str6
+prgmEVOROW
+If L:prgmEVOSTEP
+"RREF OF THE AUGMENTED MATRIX"→Str0
+"RANK "+toString(U)→Str8
+"ENTER:EQUATIONS"→Str7
+prgmEVODISP
+ClrHome:0→ʟMXT(1)
+"EQUIVALENT SYSTEM:"→Str9:prgmEVOTXT
+For(I,1,M)
+""→Str1:0→T
+For(J,1,N-1)
+[I](I,J)→P:[J](I,J)→Q:"X"+toString(J)→Str2:prgmEVOTRM
+End
+If not(T):"0"→Str1
+[I](I,N)→P:[J](I,N)→Q:prgmEVOFMT
+If P<0:"-"+sub(Str9,2,length(Str9)-1)→Str9
+Str1+" = "+Str9→Str9:prgmEVOTXT
+End
+N-1→E
+If ʟMXPR(N):Then
+"NO SOLUTION: THE EQUATION"→Str9:prgmEVOTXT
+"0 = 1 CAN'T BE SATISFIED BY"→Str9:prgmEVOTXT
+"ANY X, SO THE SOLUTION SET"→Str9:prgmEVOTXT
+"IS EMPTY. (INCONSISTENT)"→Str9:prgmEVOTXT
+"NUMBER OF SOLUTIONS: NONE"→Str9:prgmEVOTXT
+If V:Then
+"(APPROXIMATE)"→Str9:prgmEVOTXT
+End
+Pause
+Return
+End
+1→D:prgmEVONUL
+C-1→F
+[G]→[I]:[H]→[J]:E→M:C→N
+"SOLUTION SET:"→Str9:prgmEVOTXT
+If F:sub("NPQRST",7-F,F)→Str4
+For(I,1,M)
+"X"+toString(I)+" = "→Str1:0→T
+[I](I,1)→P:[J](I,1)→Q
+If P≠0:Then
+prgmEVOFMT
+If P<0:"-"+sub(Str9,2,length(Str9)-1)→Str9
+Str1+Str9→Str1:1→T
+End
+For(J,1,F)
+[I](I,J+1)→P:[J](I,J+1)→Q:sub(Str4,J,1)→Str2:prgmEVOTRM
+End
+If not(T):Str1+"0"→Str1
+Str1→Str9:prgmEVOTXT
+End
+If F=0:Then
+1→C:prgmEVOVTX
+"(X1,...,X"+toString(M)+") = "+Str7→Str9:prgmEVOTXT
+0→T
+For(I,1,M)
+If [I](I,1)≠0:1→T
+End
+If not(T):Then
+"(THE TRIVIAL SOLUTION)"→Str9:prgmEVOTXT
+End
+"EXACTLY ONE SOLUTION"→Str9:prgmEVOTXT
+Else
+""→Str1
+For(J,1,F)
+Str1+sub(Str4,J,1)→Str1
+If J<F:Str1+","→Str1
+End
+Str1+" CAN BE ANY REAL NUMBER"→Str9
+If F>1:Str9+"S"→Str9
+prgmEVOTXT
+"VECTOR FORM: X ="→Str9:prgmEVOTXT
+1→C:prgmEVOVTX
+" "+Str7→Str1
+For(J,1,F)
+J+1→C:prgmEVOVTX
+Str1+"+"+sub(Str4,J,1)+Str7→Str1
+End
+Str1→Str9:prgmEVOTXT
+"INFINITELY MANY SOLUTIONS"→Str9:prgmEVOTXT
+End
+If F=1:Then
+{0,1,0,1,0,1}→ʟMXV
+0→A:0→B:0→D
+For(J,1,M)
+If [I](J,2)=0:Then
+If [I](J,1)<0:1→D
+Else
+⁻[I](J,1)→P:[J](J,1)→Q:[I](J,2)→R:[J](J,2)→S:4→O:prgmEVOFRAC
+If [I](J,2)>0:Then
+If not(A) or P/Q>ʟMXV(1)/ʟMXV(2):Then
+P→ʟMXV(1):Q→ʟMXV(2):1→A
+End
+Else
+If not(B) or P/Q<ʟMXV(3)/ʟMXV(4):Then
+P→ʟMXV(3):Q→ʟMXV(4):1→B
+End
+End
+End
+End
+"IF EVERY XJ MUST BE ≥ 0:"→Str9:prgmEVOTXT
+If A and B:Then
+If ʟMXV(1)/ʟMXV(2)>ʟMXV(3)/ʟMXV(4):1→D
+End
+If D:Then
+"IMPOSSIBLE (SOME XJ < 0)"→Str9:prgmEVOTXT
+Else
+" "→Str1
+If A:Then
+ʟMXV(1)→P:ʟMXV(2)→Q:prgmEVOFMT
+If P<0:"-"+sub(Str9,2,length(Str9)-1)→Str9
+" "+Str9+" ≤ "→Str1
+End
+Str1+Str4→Str1
+If B:Then
+ʟMXV(3)→P:ʟMXV(4)→Q:prgmEVOFMT
+If P<0:"-"+sub(Str9,2,length(Str9)-1)→Str9
+Str1+" ≤ "+Str9→Str1
+End
+If not(A) and not(B):Str1+" CAN BE ANY NUMBER"→Str1
+Str1→Str9:prgmEVOTXT
+End
+End
+If V:Then
+"(APPROXIMATE)"→Str9:prgmEVOTXT
+End
+Pause
+3→Z:prgmEVOSAVE
+Lbl 0

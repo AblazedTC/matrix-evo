@@ -1,0 +1,106 @@
+// EVOLIN - could T be linear?  Inputs xj = columns of A, outputs T(xj) = columns of B.
+// A linear T must respect every dependency among the inputs: if xj = c1xp+c2xq+...
+// then T(xj) = c1T(xp)+c2T(xq)+...  The RREF of A gives those weights.  When nothing
+// contradicts linearity and the inputs span R^n, the standard matrix is found from
+// [Xᵀ : Yᵀ] (pivot inputs only) and saved as R.
+If ʟMXB(2)≠ʟMXA(2):Then
+ClrHome
+Disp "INPUTS X1,X2.. = COLUMNS OF A","OUTPUTS T(X1),.. = COLUMNS","OF B, IN THE SAME ORDER","(SAME NUMBER OF COLUMNS)"
+Pause
+Return
+End
+0→V:1→Z:prgmEVOLOAD
+ʟMXW→ʟMXO
+max(V,ʟMXB(3))→V
+2→F:N→E:0→L:prgmEVOROW
+U→E:ʟMXB(1)→L
+0→D
+2L→dim(ʟMXV)
+For(J,1,N)
+If not(D) and not(ʟMXPR(J)):Then
+For(I,1,L)
+0→ʟMXV(2I-1):1→ʟMXV(2I)
+End
+For(C,1,J-1)
+If ʟMXPR(C):Then
+For(I,1,L)
+[I](ʟMXPR(C),J)→P:[J](ʟMXPR(C),J)→Q:ʟMXB(2+2((I-1)N+C))→R:ʟMXB(3+2((I-1)N+C))→S:3→O:prgmEVOFRAC
+ʟMXV(2I-1)→R:ʟMXV(2I)→S:1→O:prgmEVOFRAC
+P→ʟMXV(2I-1):Q→ʟMXV(2I)
+End
+End
+End
+For(I,1,L)
+If ʟMXV(2I-1)≠ʟMXB(2+2((I-1)N+J)) or ʟMXV(2I)≠ʟMXB(3+2((I-1)N+J)):J→D
+End
+End
+End
+If D:Then
+ClrHome:0→ʟMXT(1)
+"X"+toString(D)+" = "→Str1:0→T
+For(C,1,D-1)
+If ʟMXPR(C):Then
+[I](ʟMXPR(C),D)→P:[J](ʟMXPR(C),D)→Q:"X"+toString(C)→Str2:prgmEVOTRM
+End
+End
+If not(T):Str1+"0"→Str1
+Str1→Str9:prgmEVOTXT
+"SO IF T WERE LINEAR,"→Str9:prgmEVOTXT
+"T(X"+toString(D)+") = "→Str1:0→T
+For(C,1,D-1)
+If ʟMXPR(C):Then
+[I](ʟMXPR(C),D)→P:[J](ʟMXPR(C),D)→Q:"T(X"+toString(C)+")"→Str2:prgmEVOTRM
+End
+End
+If not(T):Str1+"0"→Str1
+Str1→Str9:prgmEVOTXT
+{L,2}→dim([I]):{L,2}→dim([J])
+For(I,1,L)
+ʟMXV(2I-1)→[I](I,1):ʟMXV(2I)→[J](I,1)
+ʟMXB(2+2((I-1)N+D))→[I](I,2):ʟMXB(3+2((I-1)N+D))→[J](I,2)
+End
+L→M
+1→C:prgmEVOVTX
+"   = "+Str7→Str9:prgmEVOTXT
+2→C:prgmEVOVTX
+"BUT T(X"+toString(D)+") = "+Str7+","→Str9:prgmEVOTXT
+"SO T IS NOT LINEAR."→Str9:prgmEVOTXT
+"(LINEAR: T(U+V)=T(U)+T(V),"→Str9:prgmEVOTXT
+"T(CU) = CT(U), T(0) = 0)"→Str9:prgmEVOTXT
+Pause
+Return
+End
+ClrHome
+Disp "NO CONTRADICTION: THE DATA","FITS A LINEAR T","(EVERY DEPENDENCY AMONG","INPUTS CARRIES OVER)"
+If E<M:Disp "INPUTS DON'T SPAN R^"+toString(M)+", SO","T IS NOT DETERMINED ON ALL","OF R^"+toString(M)+" BY THIS DATA"
+If E=M:Disp "INPUTS SPAN R^"+toString(M)+": THE","STANDARD MATRIX FOLLOWS"
+If V:Disp "(APPROXIMATE)"
+Pause
+If E<M:Return
+M→A:N→B:L→D
+{A,A+D}→dim([I]):{A,A+D}→dim([J])
+0→C
+For(J,1,B)
+If ʟMXPR(J):Then
+C+1→C
+For(I,1,A)
+ʟMXO(2+2((I-1)B+J))→[I](C,I):ʟMXO(3+2((I-1)B+J))→[J](C,I)
+End
+For(I,1,D)
+ʟMXB(2+2((I-1)B+J))→[I](C,A+I):ʟMXB(3+2((I-1)B+J))→[J](C,A+I)
+End
+End
+End
+A→M:A+D→N:A→E:2→F:0→L
+prgmEVOROW
+M→A:N-M→D
+{D,A}→dim([G]):{D,A}→dim([H])
+For(I,1,D)
+For(J,1,A)
+[I](J,A+I)→[G](I,J):[J](J,A+I)→[H](I,J)
+End
+End
+[G]→[I]:[H]→[J]:D→M:A→N
+"STANDARD MATRIX OF T"→Str0
+"COLUMNS = T(E1),...,T(EN)"→Str8
+prgmEVORES

@@ -1,0 +1,39 @@
+// EVOWP0 - random-walk setup.  A must be square (the transition matrix).  p(0) comes
+// from a typed start node (p(0) = e_node) or, with an empty ENTER, from B.
+// Out: Z=1 and p(0) in ʟMXO (slot format).  Z=0: not usable (message shown).
+// Clobbers: A-H K O P Q R S X Y Str1 Str9
+0→Z
+If ʟMXA(1)≠ʟMXA(2):Then
+ClrHome
+Disp "A MUST BE THE SQUARE","TRANSITION MATRIX (COLUMN J","= PROBABILITIES FROM NODE J)","RANDOM WALKS > 1 BUILDS IT"
+Pause
+Return
+End
+ʟMXA(1)→N
+ClrHome
+Disp "START NODE 1-"+toString(N)+", OR JUST","ENTER TO USE P(0) = B"
+While not(Z)
+Input "START NODE? ",Str1
+If length(Str1)=0:Then
+2→Z
+Else
+1→X:N→Y:prgmEVOINT
+End
+End
+If Z=2:Then
+If ʟMXB(1)≠N or ʟMXB(2)≠1:Then
+ClrHome
+Disp "P(0) = B MUST BE A COLUMN","WITH ONE ENTRY PER NODE"
+Pause
+0→Z
+Return
+End
+ʟMXB→ʟMXO
+Else
+{N,1,0}→ʟMXO
+147→dim(ʟMXO)
+For(K,1,N)
+(K=P)→ʟMXO(2+2K):1→ʟMXO(3+2K)
+End
+End
+1→Z

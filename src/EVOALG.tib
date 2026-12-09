@@ -56,8 +56,46 @@ Lbl 5
 0→V:1→Z:prgmEVOLOAD
 "X = B MUST BE A COLUMN,"→Str1
 If ʟMXB(1)≠N or ʟMXB(2)≠1:Goto D
+ClrHome:0→ʟMXT(1)
+"WAY 1, ROWS: ENTRY I OF AX"→Str9:prgmEVOTXT
+"IS ROWI(A).X"→Str9:prgmEVOTXT
+For(I,1,M)
+"ROW"+toString(I)+".X = "→Str1
+0→X:1→Y
+For(J,1,N)
+[I](I,J)→P:[J](I,J)→Q:prgmEVOFMT
+If P<0 or Q≠1:"("+Str9+")"→Str9
+Str1+Str9→Str1
+ʟMXB(2+2J)→P:ʟMXB(3+2J)→Q:prgmEVOFMT
+Str1+"("+Str9+")"→Str1
+If J<N:Str1+"+"→Str1
+[I](I,J)→P:[J](I,J)→Q:ʟMXB(2+2J)→R:ʟMXB(3+2J)→S:3→O:prgmEVOFRAC
+X→R:Y→S:1→O:prgmEVOFRAC
+P→X:Q→Y
+End
+X→P:Y→Q:prgmEVOFMT
+Str1+" = "+Str9→Str9:prgmEVOTXT
+End
+"WAY 2, COLUMNS: AX ="→Str9:prgmEVOTXT
+" "→Str1:0→T
+For(J,1,N)
+ʟMXB(2+2J)→P:ʟMXB(3+2J)→Q:"COL"+toString(J)+"(A)"→Str2:prgmEVOTRM
+End
+If not(T):Str1+"0"→Str1
+Str1→Str9:prgmEVOTXT
+" "→Str1:0→T
+For(J,1,N)
+J→C:prgmEVOVTX
+ʟMXB(2+2J)→P:ʟMXB(3+2J)→Q:Str7→Str2:prgmEVOTRM
+End
+If not(T):Str1+"0"→Str1
+"="+Str1→Str9:prgmEVOTXT
 ʟMXB→ʟMXW
 prgmEVOMUL
+1→C:prgmEVOVTX
+"= "+Str7→Str9:prgmEVOTXT
+"(X1COL1+X2COL2+...)"→Str9:prgmEVOTXT
+Pause
 "A*X"→Str0
 "ENTRY I = (ROW I OF A).X"→Str8
 prgmEVORES

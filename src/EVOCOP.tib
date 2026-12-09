@@ -1,0 +1,9 @@
+// EVOCOP - column B of [I]/[J] = column B + (X/Y) column A   (M rows)
+// Clobbers: K O P Q R S G H
+For(K,1,M)
+If [I](K,A)≠0:Then
+[I](K,A)→P:[J](K,A)→Q:X→R:Y→S:3→O:prgmEVOFRAC
+P→R:Q→S:[I](K,B)→P:[J](K,B)→Q:1→O:prgmEVOFRAC
+P→[I](K,B):Q→[J](K,B)
+End
+End

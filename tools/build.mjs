@@ -109,7 +109,7 @@ if (process.argv.includes('--zip')) {
   for (const f of readdirSync(join(ROOT, 'tests'))) if (/\.(py|md|txt)$/.test(f)) copyFileSync(join(ROOT, 'tests', f), join(stage, 'tests', f));
   copyFileSync(join(ROOT, 'tools', 'tibsim.py'), join(stage, 'tests', 'tibsim.py'));
   copyFileSync(join(ROOT, 'LICENSE'), join(stage, 'LICENSE.txt'));
-  for (const f of ['INSTALL.txt', 'USER_GUIDE.md', 'COMPATIBILITY.txt'])
+  for (const f of ['INSTALL.txt', 'USER_GUIDE.md', 'COMPATIBILITY.txt', 'STUDY_GUIDE.md'])
     if (existsSync(join(ROOT, 'docs', f))) copyFileSync(join(ROOT, 'docs', f), join(stage, f));
   const zip = join(ROOT, 'release', 'MATRIX_EVO_RELEASE.zip');
   execFileSync('python', ['-c',

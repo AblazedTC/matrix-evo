@@ -1,8 +1,10 @@
-# Matrix Evo 1.0 — User Guide
+# Matrix Evo 1.1 — User Guide
 
 Matrix Evo is a linear-algebra toolkit for the TI-84 Evo, written in native TI-BASIC.
-It covers the computational material of Chapters 1–6 of a first linear algebra
-course and shows row-reduction steps one operation at a time.
+It covers the computational material of Chapters 1–6 and 9 of a first linear algebra
+course, shows row-reduction steps one operation at a time, writes out exam-style
+answers (equivalent systems, solution sets, "is T linear?", Gram-Schmidt) and carries
+55 study guides on how to answer each kind of exam question.
 
 ## Starting
 
@@ -10,18 +12,20 @@ Press `PRGM`, choose `MATRIXEV`, press `ENTER`. (Programs named `EVO…` are hel
 that `MATRIXEV` calls; you never run them directly, except `EVOTEST`, the device check.)
 
 ```text
-MATRIX EVO 1.0
+MATRIX EVO 1.1
 1:ROW REDUCTION
 2:MATRIX ALGEBRA
 3:VECTOR TOOLS
 4:LINEAR SYSTEMS
 5:SUBSPACES
 6:MATRIX EDITOR
-7:SETTINGS
-8:EXIT
+7:LINEAR TRANSFORMS
+8:CH 9, RANDOM WALKS
+9:GUIDES, SETTINGS, EXIT
 ```
 
-Choose an item with its number key. Every sub-menu ends with `BACK`.
+Choose an item with its number key. Every sub-menu ends with `BACK`. Item 9 opens
+`STUDY GUIDES`, `SETTINGS` and `EXIT`.
 
 ## The three matrices: A, B and R
 
@@ -109,7 +113,7 @@ SAVED AS R   ENTER:OK
 
 ## Step-by-step mode
 
-`SETTINGS > STEP-BY-STEP` switches it ON or OFF (default ON). When on, REF, RREF,
+`9 > SETTINGS > STEP-BY-STEP` switches it ON or OFF (default ON). When on, REF, RREF,
 Gaussian and Gauss-Jordan elimination, inverse, determinant and the subspace
 routines first open the **step viewer**:
 
@@ -149,6 +153,8 @@ ENTER:NEXT  CLEAR:SKIP
 | CONSISTENCY TEST | Compares rank A and rank [A:B] |
 | HOMOGENEOUS AX=0 | Same classification for A x = 0. Column P is 0 and the V's span the null space |
 | CRAMER'S RULE | x_i = det(A_i)/det(A); refuses if det(A) = 0 |
+| WRITE-UP: EQS, SOLN SET | For [A:B], or with A already the augmented matrix: shows the augmented matrix and its RREF (steps if on), then writes the equivalent system (`X1+(4/3)X2-(4/3)X3 = 0`, `0 = 1`), the solution set variable by variable (`X1 = 100+T`), the vector form, the number of solutions, and for one free variable the range of T that keeps every x_j ≥ 0 (network flow). R = [P V1 …] |
+| POSSIBLE OUTCOMES, ANY B | From the coefficient matrix alone: pivot in every row / column, and which of none / one / infinitely many can happen as b varies |
 
 ### 2 Matrix algebra (Chapter 3)
 
@@ -159,7 +165,11 @@ Page 2: `IDENTITY / ZERO`, `INVERSE (STEPS)` (Gauss-Jordan on [A:I]; reports sin
 matrices), `DETERMINANT (STEPS)` (REF without scaling; det = (−1)^swaps × product
 of pivots), `MINOR AND COFACTOR` (shows the submatrix, M_ij and C_ij),
 `COFACTOR MATRIX AND ADJ` (C, then adj(A) = Cᵀ saved as R), `CRAMER'S RULE`,
-`INVERTIBLE?` (det, rank and the Invertible Matrix Theorem equivalences).
+`INVERTIBLE?` (det, rank and the Invertible Matrix Theorem equivalences), `ROW AND COLUMN
+VECTORS` (lists Row1(A) = (…), …, Col1(A) = (…), …).
+
+`A*X` also prints the product worked out two ways first: each entry as Rowᵢ(A)·x with
+every product written out, and Ax = x₁Col1(A) + x₂Col2(A) + … with the columns.
 
 Dimension errors are explained, e.g. `A*B NEEDS … COLS A = ROWS B`.
 
@@ -172,7 +182,10 @@ Page 1: `U+V`, `U-V`, `SCALAR K*U`, `DOT PRODUCT U.V` (notes orthogonality),
 
 Page 2: `PROJECTION OF U ON V` (refuses v = 0; shows u·v, v·v and the coefficient),
 `LINEAR COMBINATION` (columns of A weighted by B), `SPAN MEMBERSHIP` (is B a
-combination of the columns of A? If yes, one set of weights).
+combination of the columns of A? If yes, one set of weights), `PARALLEL / ORTHOGONAL?`
+(v = k·u with k, same or opposite direction; u·v = 0; or neither), `SEGMENTS PQ, RS`
+(A = [P Q R S], points as columns: PQ = Q − P, RS = S − R, exact lengths, and whether
+they are the same vector; with A = [P Q] just PQ and its length).
 
 ### 5 Subspaces (Chapter 4). The vectors are the columns of the chosen matrix
 
@@ -185,7 +198,9 @@ Page 2: `COLUMN SPACE COL(A)` (pivot columns of A), `ROW SPACE ROW(A)` (nonzero 
 RREF), `NULL SPACE NUL(A)`, `LEFT NULL NUL(AT)` (null space of Aᵀ), `ALL FOUR SUBSPACES`
 (dimensions, then each basis), `RANK-NULLITY CHECK` (rank A + nullity A = n and
 rank Aᵀ + nullity Aᵀ = m, computed from two independent reductions),
-`VECTOR SPACES PN, MMN` (Chapter 5, below).
+`VECTOR SPACES PN, MMN` (Chapter 5, below), `FTLA DIMENSIONS (M,N)` (no matrix needed:
+enter m, n and one of rank, dim N(A), dim N(Aᵀ); prints all four dimensions with the
+FTLA reasons, or the limits such as max rank = min(m, n)).
 
 ### Vector spaces Pₙ and Mₘₓₙ (Chapter 5): `SUBSPACES > MORE > VECTOR SPACES`
 
@@ -196,14 +211,65 @@ Put one vector per column of A, then use the Subspaces tools: `INDEPENDENCE`,
 (flattens a matrix to its coordinate vector), `COLUMNS AS POLYNOMIALS` (reads each
 column back as p(x), e.g. `P1=8-8X-2X^2`).
 
-### 8 Linear transformations (Chapter 6), T(x) = A x
+### 7 Linear transformations (Chapter 6), T(x) = A x
 
 `IMAGE T(X)` (x = B), `RANGE AND KERNEL` (dimensions, then Nul(A) and Col(A) bases),
 `ONTO / ONE-TO-ONE` (pivot in every row / column, invertible), `IMAGE OF LINE P+TD`
 (B = [p d], result [T(p) T(d)]; a point when T(d) = 0), `COMPOSITION T(S(X))`
 (A = A_T, B = A_S, result A_T A_S), `STANDARD MATRICES R^2` (rotation from cos θ and
-sin θ, reflection or projection onto the line along d, dilation r·I, shear), and
-`SIMILAR C^-1AC` (C = B).
+sin θ, reflection or projection onto the line along d, dilation r·I, shear),
+`SIMILAR C^-1AC` (C = B) and `LINEAR? T FROM DATA`.
+
+* `ONTO / ONE-TO-ONE` also shows A⁻¹ (the matrix of T⁻¹) when T is invertible.
+* `COMPOSITION` also compares A_T A_S with A_S A_T for square matrices and prints the
+  other product when they differ (order matters).
+* `LINEAR? T FROM DATA`: inputs x₁, x₂, … are the columns of A, the given outputs
+  T(x₁), T(x₂), … the columns of B. Any input that is a combination of earlier ones
+  (e.g. x₃ = x₁ + x₂) must have T(x₃) = T(x₁) + T(x₂); the first contradiction is written
+  out ("SO T IS NOT LINEAR"). Otherwise, when the inputs span Rⁿ, the standard matrix of T
+  is computed and saved as R.
+
+### 8 Orthogonality (Chapter 9) and random walks (10.2)
+
+Vectors are the columns of the chosen matrix. For coordinates, projection and least
+squares, H = Col(A) and x = B.
+
+| Item | What it does |
+|---|---|
+| ORTHOGONAL SET TEST | Every vᵢ·vⱼ and vᵢ·vᵢ; orthogonal set (needs nonzero vectors), so independent and an orthogonal basis of its span; orthonormal or not |
+| NORMALIZE (ORTHONORMAL) | ‖vᵢ‖ in simplest radical form (`SQRT(3)`, `2SQRT(17)`), uᵢ = vᵢ/‖vᵢ‖ written exactly as `(1/SQRT(3))(1,1,1)`; R holds the unit vectors (APPROX when a root is irrational) |
+| COORDS, ORTHOG. BASIS | cᵢ = (x·vᵢ)/(vᵢ·vᵢ) for each basis vector, then checks c₁v₁+…+cₖvₖ = x. Refuses a basis that is not orthogonal |
+| PROJECT X=B ONTO COL(A) | Line (one column) or subspace. Non-orthogonal columns go through Gram-Schmidt first. Prints each coefficient, x_H, z = x − x_H, the check z·x_H = 0 and the distance ‖z‖ exactly. R = [x_H z] |
+| GRAM-SCHMIDT (STEPS) | uⱼ = vⱼ − Σ ((vⱼ·uᵢ)/(uᵢ·uᵢ)) uᵢ with every coefficient (`U2 = V2+(1/7)U1`) and every uⱼ; dependent vectors are dropped. R = orthogonal basis; then the basis scaled to whole numbers |
+| COMPLEMENT H PERP | H = Col(A): H⊥ = N(Aᵀ), dimensions and a basis |
+| LEAST SQUARES AX=B | Shows the normal equations [AᵀA : Aᵀb] and solves them |
+| RANDOM WALKS (10.2) | Opens the random-walk menu below |
+
+Random walks: A is the transition matrix. Column j holds the probabilities of walking
+*from* node j (Colⱼ(A) = T(eⱼ)), and p(t+1) = A·p(t), so p(t) = Aᵗp(0).
+
+| Item | What it does |
+|---|---|
+| BUILD A FROM THE RULES | Number of nodes, then for each node the nodes it can walk to (`246`) and each probability (ENTER = equal share, e.g. 1/3). Saved as A |
+| CHECK A, RULES IN WORDS | `FROM 2: TO 1 (1/2) TO 3 (1/2)`, `STAY` for the diagonal; checks entries in [0,1] and column sums 1; names absorbing nodes |
+| P(T) = A^T P(0) | Start node (or ENTER to use p(0) = B) and t: every pᵢ(t) as a fraction and decimal, the most likely node. R = p(t) |
+| TABLE P(0) ... P(T) | One line per time step with every entry rounded to 3 places |
+| FIRST T: PI(T) ≥ LEVEL | Earliest t with pᵢ(t) ≥ the level (e.g. .9). Level 0 gives the shortest time the walker can reach node i and the chance of doing so |
+| LONG RUN (STEADY STATE) | Solves (A − I)p = 0 with p₁+…+pₙ = 1; says when it is not unique (several absorbing nodes) |
+
+### 9 Guides, settings, exit
+
+`STUDY GUIDES`: 9 groups (systems and row reduction, vectors and span, matrices and Ax,
+subspaces/bases/FTLA, vector spaces, linear transformations, Chapter 9, random walks, exam tips and
+a tool map per exam), 61 topics on two menu pages (`MORE GUIDES...`). Each topic gives the method, answer templates in complete
+sentences and the menu path to the tool (`CALC: 4 SYSTEMS > 5 WRITE-UP`). Keys: any key =
+next page, `←` = previous page, `CLEAR` = back to the topic list. The same text, for
+printing: [STUDY_GUIDE.md](STUDY_GUIDE.md).
+
+`SETTINGS`: `STEP-BY-STEP` on/off, `RESET A, B AND R`, `ABOUT`, and `ROW OPS` notation:
+`R2=R2-4R1` or the class notation `-4R1+R2>R2`, `(1/3)R2>R2`, `R1<>R2` (`>` stands for the
+arrow →, which the calculator cannot show inside text). New installs start with class
+notation.
 
 ## Worked examples
 
@@ -250,7 +316,7 @@ R = [[3,−1],[0,1]], i.e. x = (3,0) + t(−1,1).
 
 Kept between runs: lists `ʟMXA`, `ʟMXB`, `ʟMXR` (the slots) and `ʟMXSET` (settings).
 Scratch (overwritten freely): matrices **[G], [H], [I], [J]**, lists `ʟMXW ʟMXST ʟMXLOG
-ʟMXPR ʟMXO ʟMXV ʟMXDT`, strings Str0–Str9, and the real variables A–Z and θ.
+ʟMXPR ʟMXO ʟMXV ʟMXDT ʟMXT`, strings Str0–Str9, and the real variables A–Z and θ.
 Do not keep your own data in those while using Matrix Evo. Matrix Evo also sets the
 calculator to `Float` and `Normal` display modes when it starts.
 

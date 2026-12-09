@@ -1,0 +1,14 @@
+// EVOTRM - append the term (P/Q)Str2 to Str1, e.g. "+(4/3)X2", "-X3", "+2U1".
+// Zero terms are skipped.  T = 0 means Str1 has no term yet (no leading "+");
+// it is set to 1.   Clobbers: P Q T Str9
+If P=0:Return
+If P<0:Str1+"-"→Str1
+If P>0 and T:Str1+"+"→Str1
+abs(P)→P
+If P≠1 or Q≠1:Then
+prgmEVOFMT
+If Q≠1:"("+Str9+")"→Str9
+Str1+Str9→Str1
+End
+Str1+Str2→Str1
+1→T

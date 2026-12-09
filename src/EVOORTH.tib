@@ -1,0 +1,238 @@
+// EVOORTH - Chapter 9 orthogonality.  Vectors = columns of the chosen matrix;
+// for coordinates, projection and least squares H = Col(A) and x = B.
+Lbl M
+Menu("CH 9, RANDOM WALKS 10.2","ORTHOGONAL SET TEST",1,"NORMALIZE (ORTHONORMAL)",2,"COORDS, ORTHOG. BASIS",3,"PROJECT X=B ONTO COL(A)",4,"GRAM-SCHMIDT (STEPS)",5,"COMPLEMENT H PERP",6,"LEAST SQUARES AX=B",7,"RANDOM WALKS (10.2)",8,"BACK",0)
+Lbl 1
+prgmEVOPICK
+If not(Z):Goto M
+0→V:prgmEVOLOAD
+ClrHome:0→ʟMXT(1)
+1→U:1→F:0→E
+For(A,1,N)
+A→B:prgmEVOCD
+If P=0:1→E
+If P≠1 or Q≠1:0→F
+prgmEVOFMT
+"V"+toString(A)+".V"+toString(A)+" = "+Str9→Str9:prgmEVOTXT
+For(B,A+1,N)
+prgmEVOCD
+If P≠0:0→U
+prgmEVOFMT
+"V"+toString(A)+".V"+toString(B)+" = "+Str9→Str9:prgmEVOTXT
+End
+End
+If E:Then
+"A ZERO VECTOR IS IN THE SET:"→Str9:prgmEVOTXT
+"NOT AN ORTHOGONAL SET (THE"→Str9:prgmEVOTXT
+"VECTORS MUST BE NONZERO)"→Str9:prgmEVOTXT
+Else
+If U:Then
+"YES: AN ORTHOGONAL SET"→Str9:prgmEVOTXT
+If N=1:"(ONE NONZERO VECTOR)"→Str9
+If N>1:"(VI.VJ = 0 WHENEVER I≠J)"→Str9
+prgmEVOTXT
+"SO IT IS LINEARLY INDEPENDENT"→Str9:prgmEVOTXT
+"AND AN ORTHOGONAL BASIS FOR"→Str9:prgmEVOTXT
+"ITS SPAN"→Str9
+If N=M:"ITS SPAN = R^"+toString(M)→Str9
+prgmEVOTXT
+If F:"ORTHONORMAL TOO (NORMS = 1)"→Str9
+If not(F):"NOT ORTHONORMAL (NORMS ≠ 1)"→Str9
+prgmEVOTXT
+Else
+"NO: NOT AN ORTHOGONAL SET"→Str9:prgmEVOTXT
+"(SOME VI.VJ ≠ 0 ABOVE)"→Str9:prgmEVOTXT
+End
+End
+If V:Then
+"(APPROXIMATE)"→Str9:prgmEVOTXT
+End
+Pause
+Goto M
+Lbl 2
+prgmEVOPICK
+If not(Z):Goto M
+0→V:prgmEVOLOAD
+ClrHome:0→ʟMXT(1)
+"UI = VI / NORM(VI)"→Str9:prgmEVOTXT
+6→dim(ʟMXV)
+0→E
+For(A,1,N)
+A→C:prgmEVOVTX
+A→B:prgmEVOCD
+If P=0:Then
+"V"+toString(A)+" = 0: NO UNIT VECTOR"→Str9:prgmEVOTXT
+Else
+prgmEVORAD
+P→ʟMXV(5):Q→ʟMXV(6)
+Str9→Str2
+"NORM(V"+toString(A)+") = "+Str2→Str9:prgmEVOTXT
+If not(T):Then
+"U"+toString(A)+" = (1/"+Str2+")"+Str7→Str9:prgmEVOTXT
+For(K,1,M)
+[I](K,A)/[J](K,A)/X→[I](K,A):1→[J](K,A)
+End
+1→E
+Else
+For(K,1,M)
+[I](K,A)→P:[J](K,A)→Q:ʟMXV(5)→R:ʟMXV(6)→S:4→O:prgmEVOFRAC
+P→[I](K,A):Q→[J](K,A)
+End
+prgmEVOVTX
+"U"+toString(A)+" = "+Str7→Str9:prgmEVOTXT
+End
+End
+End
+max(V,E)→V
+Pause
+"ORTHONORMAL VECTORS (COLS)"→Str0
+"UI = VI / NORM(VI)"→Str8
+prgmEVORES
+Goto M
+Lbl 3
+0→Y:prgmEVOAUG
+If W or N-ʟMXA(2)≠1:Goto D
+N-1→E
+prgmEVOORTC
+If not(U):Goto M
+ClrHome:0→ʟMXT(1)
+"CI = (X.VI)/(VI.VI)"→Str9:prgmEVOTXT
+{E,1}→dim([G]):{E,1}→dim([H])
+6→dim(ʟMXV)
+For(A,1,E)
+A→B:prgmEVOCD
+P→ʟMXV(1):Q→ʟMXV(2)
+N→B:prgmEVOCD
+P→ʟMXV(3):Q→ʟMXV(4)
+ʟMXV(1)→R:ʟMXV(2)→S:4→O:prgmEVOFRAC
+P→ʟMXV(5):Q→ʟMXV(6)
+P→[G](A,1):Q→[H](A,1)
+prgmEVOFMT
+Str9→Str2
+ʟMXV(3)→P:ʟMXV(4)→Q:prgmEVOFMT
+"C"+toString(A)+" = "+Str9+" / "→Str1
+ʟMXV(1)→P:ʟMXV(2)→Q:prgmEVOFMT
+Str1+Str9+" = "+Str2→Str9:prgmEVOTXT
+⁻ʟMXV(5)→X:ʟMXV(6)→Y:N→B:prgmEVOCOP
+End
+N→A:N→B:prgmEVOCD
+If P=0:Then
+"CHECK: C1V1+...+CKVK = X"→Str9:prgmEVOTXT
+"EXACTLY, SO [X]B = C"→Str9:prgmEVOTXT
+Else
+"X IS NOT IN SPAN(V1..VK):"→Str9:prgmEVOTXT
+"C GIVES PROJ OF X ONTO H"→Str9:prgmEVOTXT
+End
+If V:Then
+"(APPROXIMATE)"→Str9:prgmEVOTXT
+End
+Pause
+[G]→[I]:[H]→[J]:E→M:1→N
+"[X]B, ORTHOGONAL BASIS"→Str0
+"CI = (X.VI)/(VI.VI)"→Str8
+prgmEVORES
+Goto M
+Lbl 4
+0→Y:prgmEVOAUG
+If W or N-ʟMXA(2)≠1:Goto D
+prgmEVOPROJ
+Goto M
+Lbl 5
+prgmEVOPICK
+If not(Z):Goto M
+0→V:prgmEVOLOAD
+ClrHome:0→ʟMXT(1)
+"GRAM-SCHMIDT, COLUMNS VJ:"→Str9:prgmEVOTXT
+"UJ = VJ - SUM OF PROJECTIONS"→Str9:prgmEVOTXT
+"((VJ.UI)/(UI.UI))UI, I < J"→Str9:prgmEVOTXT
+N→E:1→F:prgmEVOGS
+If V:Then
+"(APPROXIMATE)"→Str9:prgmEVOTXT
+End
+Pause
+0→U
+For(C,1,N)
+C→A:C→B:prgmEVOCD
+If P≠0:Then
+U+1→U
+For(K,1,M)
+[I](K,C)→[I](K,U):[J](K,C)→[J](K,U)
+End
+End
+End
+If U=0:Then
+ClrHome
+Disp "ALL VECTORS ARE ZERO:","SPAN = {0}"
+Pause
+End
+If U=0:Goto M
+{M,U}→dim([I]):{M,U}→dim([J])
+U→N
+"ORTHOGONAL BASIS (COLS)"→Str0
+"SAME SPAN AS THE V'S"→Str8
+prgmEVORES
+If V:Goto M
+ClrHome:0→ʟMXT(1)
+"SCALED TO WHOLE NUMBERS (ANY"→Str9:prgmEVOTXT
+"NONZERO MULTIPLE OF A UJ IS"→Str9:prgmEVOTXT
+"STILL ORTHOGONAL):"→Str9:prgmEVOTXT
+For(C,1,N)
+1→D
+For(K,1,M)
+D[J](K,C)/gcd(D,[J](K,C))→D
+End
+0→S
+For(K,1,M)
+abs([I](K,C))D/[J](K,C)→R
+If S=0:R→S
+If R≠0:gcd(S,R)→S
+End
+For(K,1,M)
+[I](K,C)D/[J](K,C)/S→[I](K,C):1→[J](K,C)
+End
+prgmEVOVTX
+"SCALED U"+toString(C)+": "+Str7→Str9:prgmEVOTXT
+End
+Pause
+Goto M
+Lbl 6
+prgmEVOPICK
+If not(Z):Goto M
+0→V:prgmEVOLOAD
+ʟMXW→ʟMXO
+prgmEVOTRED
+ClrHome
+Disp "H = COL(A) IN R^"+toString(N),"H PERP = NUL(AT): ALL X","WITH X.V = 0 FOR EVERY","COLUMN V OF A","DIM H = "+toString(U),"DIM H PERP = "+toString(N)+" - "+toString(U)+" = "+toString(N-U),"(H = ROW(A): H PERP=NUL(A))"
+If V:Disp "(APPROXIMATE)"
+Pause
+prgmEVONULS
+Goto M
+Lbl 7
+0→Y:prgmEVOAUG
+If W or N-ʟMXA(2)≠1:Goto D
+0→Z:prgmEVOSAVE
+ʟMXW→ʟMXO
+1→Z:prgmEVOLOAD
+[I]ᵀ→[I]:[J]ᵀ→[J]
+M→K:N→M:K→N
+ʟMXO→ʟMXW
+prgmEVOMUL
+ClrHome
+Disp "LEAST SQUARES: SOLVE THE","NORMAL EQUATIONS","ATA X = ATB","(X MINIMIZES NORM(B-AX))"
+Pause
+"[ATA : ATB]"→Str0
+"NORMAL EQUATIONS"→Str8
+"ENTER:SOLVE"→Str7
+prgmEVODISP
+2→F:"LSQ"→Str6
+prgmEVOSOLV
+Goto M
+Lbl D
+ClrHome
+Disp "VECTORS = COLUMNS OF A","X = B: ONE COLUMN WITH","AS MANY ROWS AS A"
+Pause
+Goto M
+Lbl 8
+prgmEVOWALK
+Goto M
+Lbl 0

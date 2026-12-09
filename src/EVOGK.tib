@@ -1,0 +1,5 @@
+// EVOGK - wait for a key press -> K
+0→K
+Repeat K
+getKey→K
+End

@@ -1,0 +1,71 @@
+// EVOPROJ - projection of x (last column of the workspace [A | x]) onto H = Col(A).
+// Non-orthogonal columns go through Gram-Schmidt first.  Shows each coefficient,
+// xH, z = x - xH, the check z.xH = 0 and the distance NORM(z).  R = [xH z].
+N-1→E
+ClrHome:0→ʟMXT(1)
+1→U
+For(A,1,E)
+For(B,A+1,E)
+prgmEVOCD
+If P≠0:0→U
+End
+End
+"V"→Str3
+If not(U):Then
+"COLS OF A NOT ORTHOGONAL:"→Str9:prgmEVOTXT
+"GRAM-SCHMIDT GIVES U'S FIRST"→Str9:prgmEVOTXT
+0→F:prgmEVOGS
+"U"→Str3
+End
+"XH = C1"+Str3+"1+..., WITH"→Str9:prgmEVOTXT
+"CI = (X."+Str3+"I)/("+Str3+"I."+Str3+"I)"→Str9:prgmEVOTXT
+6→dim(ʟMXV)
+For(A,1,E)
+A→B:prgmEVOCD
+If P≠0:Then
+P→ʟMXV(1):Q→ʟMXV(2)
+N→B:prgmEVOCD
+P→ʟMXV(3):Q→ʟMXV(4)
+ʟMXV(1)→R:ʟMXV(2)→S:4→O:prgmEVOFRAC
+P→ʟMXV(5):Q→ʟMXV(6)
+prgmEVOFMT
+Str9→Str2
+ʟMXV(3)→P:ʟMXV(4)→Q:prgmEVOFMT
+"C"+toString(A)+" = "+Str9+" / "→Str1
+ʟMXV(1)→P:ʟMXV(2)→Q:prgmEVOFMT
+Str1+Str9+" = "+Str2→Str9:prgmEVOTXT
+⁻ʟMXV(5)→X:ʟMXV(6)→Y:N→B:prgmEVOCOP
+End
+End
+For(K,1,M)
+[I](K,N)→[I](K,2):[J](K,N)→[J](K,2)
+ʟMXB(2+2K)→P:ʟMXB(3+2K)→Q:[I](K,2)→R:[J](K,2)→S:2→O:prgmEVOFRAC
+P→[I](K,1):Q→[J](K,1)
+End
+{M,2}→dim([I]):{M,2}→dim([J])
+2→N
+1→C:prgmEVOVTX
+"XH = "+Str7→Str9:prgmEVOTXT
+2→C:prgmEVOVTX
+"Z = X-XH = "+Str7→Str9:prgmEVOTXT
+1→A:2→B:prgmEVOCD
+prgmEVOFMT
+"CHECK Z.XH = "+Str9→Str9:prgmEVOTXT
+2→A:prgmEVOCD
+prgmEVORAD
+"DIST = NORM(Z) = "+Str9→Str9:prgmEVOTXT
+If not(T):Then
+"  (ABOUT "+toString(round(X,4))+")"→Str9:prgmEVOTXT
+End
+If E=1:Then
+"XH = CLOSEST POINT ON THE LINE"→Str9:prgmEVOTXT
+End
+"X = XH + Z, XH IN H, Z IN"→Str9:prgmEVOTXT
+"H PERP (ORTHOGONAL TO H)"→Str9:prgmEVOTXT
+If V:Then
+"(APPROXIMATE)"→Str9:prgmEVOTXT
+End
+Pause
+"[XH  Z]: X = XH + Z"→Str0
+"XH = PROJ OF X ONTO H"→Str8
+prgmEVORES

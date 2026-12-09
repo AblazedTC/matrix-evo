@@ -1,0 +1,9 @@
+// EVOCD - P/Q = (column A) . (column B) of the workspace [I]/[J] (M rows)
+// Clobbers: K O R S X Y G H
+0→X:1→Y
+For(K,1,M)
+[I](K,A)→P:[J](K,A)→Q:[I](K,B)→R:[J](K,B)→S:3→O:prgmEVOFRAC
+X→R:Y→S:1→O:prgmEVOFRAC
+P→X:Q→Y
+End
+X→P:Y→Q

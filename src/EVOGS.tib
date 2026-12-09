@@ -1,0 +1,32 @@
+// EVOGS - Gram-Schmidt on columns 1..E of [I]/[J] (M rows), in place:
+//   uj = vj - sum over i<j of ((vj.ui)/(ui.ui)) ui
+// A column that becomes 0 (it depended on earlier ones) stays 0.
+// F=1 prints every step with EVOTXT ("U2 = V2-(1/7)U1", then its entries).
+// Clobbers: A B C K O P Q R S T X Y G H Str1 Str2 Str7 Str9 ʟMXV
+4→dim(ʟMXV)
+For(B,1,E)
+"U"+toString(B)+" = V"+toString(B)→Str1
+1→T
+For(A,1,B-1)
+B→C:A→B:prgmEVOCD:C→B
+If P≠0:Then
+P→ʟMXV(1):Q→ʟMXV(2)
+prgmEVOCD
+ʟMXV(1)→R:ʟMXV(2)→S:4→O:prgmEVOFRAC
+If P≠0:Then
+⁻P→X:Q→Y:prgmEVOCOP
+X→P:Y→Q:"U"+toString(A)→Str2:prgmEVOTRM
+End
+End
+End
+If F:Then
+Str1→Str9:prgmEVOTXT
+B→C:prgmEVOVTX
+"   = "+Str7→Str9:prgmEVOTXT
+End
+B→A:prgmEVOCD
+If F and P=0:Then
+"V"+toString(B)+" DEPENDS ON EARLIER V'S:"→Str9:prgmEVOTXT
+"U"+toString(B)+" = 0, LEAVE IT OUT"→Str9:prgmEVOTXT
+End
+End

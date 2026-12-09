@@ -1,10 +1,11 @@
-MATRIX EVO 1.0 - INSTALLATION
+MATRIX EVO 1.1 - INSTALLATION
 =============================
 
 You need
   * a TI-84 Evo and its USB cable
   * TI Connect Evo  (https://connectevo.ti.com/)
-  * the files *.8xp2 from this package (52 programs, about 51 KB)
+  * the files *.8xp2 from this package (83 programs, about 191 KB:
+    102 KB for the tools, 90 KB for the study guides EVOGUIDE and EVOG1-EVOG9)
 
 Install
   1. Connect the calculator and open TI Connect Evo.
@@ -12,6 +13,9 @@ Install
      calculator in TI Connect Evo, or use its "send to calculator" action).
      MATRIXEV calls the EVO... programs, so every file is required.
      Leave them in RAM (do not archive them).
+     Short on memory?  The guide programs (EVOGUIDE, EVOG1 ... EVOG9) are
+     optional: everything else works without them, only MORE > STUDY GUIDES
+     then stops with ERR:UNDEFINED.  The same text is in STUDY_GUIDE.md.
   3. Check the calculator: PRGM shows MATRIXEV, EVOTEST and the EVO... programs.
 
 First run: device check (recommended)
@@ -30,7 +34,7 @@ Use
 Remove
   2nd MEM > Mem Management > Prgm: delete MATRIXEV, EVOTEST and all EVO...
   programs.  Then List: delete MXA MXB MXR MXSET MXW MXST MXLOG MXPR MXO
-  MXV MXDT.  Matrices [G]-[J] are scratch space and can be deleted too.
+  MXV MXDT MXT.  Matrices [G]-[J] are scratch space and can be deleted too.
 
 Rebuilding from source (optional, on a computer)
   node tools/build.mjs          (needs Node.js 18+, no other dependencies)

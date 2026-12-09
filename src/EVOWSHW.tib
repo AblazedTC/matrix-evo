@@ -1,0 +1,21 @@
+// EVOWSHW - text screen for the location probability vector p(T) in [I]/[J] (M x 1):
+// each node as a fraction and a percent, then the most likely node(s).
+// Clobbers: K P Q W Str1 Str2 Str9
+ClrHome:0→ʟMXT(1)
+"P("+toString(T)+") = A^"+toString(T)+"P(0):"→Str9:prgmEVOTXT
+⁻1→W
+For(K,1,M)
+[I](K,1)→P:[J](K,1)→Q:prgmEVOFMT
+"NODE "+toString(K)+": "+Str9→Str1
+If Q≠1:Str1+" = "+toString(round(P/Q,4))→Str1
+Str1→Str9:prgmEVOTXT
+If abs(P/Q-W)<ᴇ⁻12:Str2+","+toString(K)→Str2
+If P/Q>W+ᴇ⁻12:Then
+P/Q→W:toString(K)→Str2
+End
+End
+"MOST LIKELY AT NODE "+Str2→Str9:prgmEVOTXT
+If V:Then
+"(APPROXIMATE)"→Str9:prgmEVOTXT
+End
+Pause

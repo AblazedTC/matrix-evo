@@ -1,0 +1,62 @@
+// EVOFTLA - Fundamental Theorem of Linear Algebra: the four subspace dimensions of an
+// M x N matrix from one known dimension (no matrix needed).
+0→Z
+While not(Z)
+Input "ROWS M? ",Str1
+1→X:99→Y:prgmEVOINT
+End
+P→M
+0→Z
+While not(Z)
+Input "COLUMNS N? ",Str1
+1→X:99→Y:prgmEVOINT
+End
+P→N
+Menu("WHICH IS GIVEN?","RANK=DIM CS(A)=DIM RS(A)",1,"DIM N(A)  (NULLITY)",2,"DIM N(AT)",3,"NOTHING: SHOW LIMITS",4,"BACK",0)
+Lbl 1
+0→Z
+While not(Z)
+Input "RANK R? ",Str1
+0→X:min(M,N)→Y:prgmEVOINT
+End
+P→U:Goto R
+Lbl 2
+0→Z
+While not(Z)
+Input "DIM N(A)? ",Str1
+N-min(M,N)→X:N→Y:prgmEVOINT
+End
+N-P→U:Goto R
+Lbl 3
+0→Z
+While not(Z)
+Input "DIM N(AT)? ",Str1
+M-min(M,N)→X:M→Y:prgmEVOINT
+End
+M-P→U:Goto R
+Lbl 4
+min(M,N)→C
+ClrHome
+Disp "A IS "+toString(M)+"X"+toString(N),"0 ≤ RANK ≤ MIN(M,N) = "+toString(C),"(AT MOST ONE PIVOT PER","ROW AND PER COLUMN)","MAX DIM CS(A) = "+toString(C),"MIN DIM N(A) = "+toString(N-C),"MIN DIM N(AT) = "+toString(M-C)
+Pause
+Return
+Lbl R
+ClrHome:0→ʟMXT(1)
+"A IS "+toString(M)+"X"+toString(N)+", RANK R = "+toString(U)→Str9:prgmEVOTXT
+"DIM CS(A) = R = "+toString(U)→Str9:prgmEVOTXT
+"DIM RS(A) = R = "+toString(U)→Str9:prgmEVOTXT
+"DIM N(A) = N-R = "+toString(N)+"-"+toString(U)+" = "+toString(N-U)→Str9:prgmEVOTXT
+"DIM N(AT) = M-R = "+toString(M)+"-"+toString(U)+" = "+toString(M-U)→Str9:prgmEVOTXT
+"WHY (FTLA):"→Str9:prgmEVOTXT
+"DIM CS(A) = DIM RS(A)"→Str9:prgmEVOTXT
+"DIM CS(A)+DIM N(A) = N = "+toString(N)→Str9:prgmEVOTXT
+"DIM RS(A)+DIM N(AT) = M = "+toString(M)→Str9:prgmEVOTXT
+"(RS(A)=CS(AT), AT HAS M COLS)"→Str9:prgmEVOTXT
+If U=N:Then
+"N(A) = {0}: COLUMNS INDEPENDENT"→Str9:prgmEVOTXT
+End
+If U=M:Then
+"CS(A) = R^"+toString(M)+": AX=B ALWAYS SOLVABLE"→Str9:prgmEVOTXT
+End
+Pause
+Lbl 0

@@ -1,6 +1,6 @@
 // EVOVEC2 - Chapter 2 vector tools, page 2
 Lbl M
-Menu("VECTORS 2/2","PROJECTION OF U ON V",1,"LINEAR COMBINATION",2,"SPAN MEMBERSHIP",3,"BACK",0)
+Menu("VECTORS 2/2","PROJECTION OF U ON V",1,"LINEAR COMBINATION",2,"SPAN MEMBERSHIP",3,"PARALLEL / ORTHOGONAL?",4,"SEGMENTS PQ, RS (A=PQRS)",5,"BACK",0)
 Lbl 1
 1→Y:prgmEVOVLD
 If Z≠1:Goto D
@@ -82,6 +82,98 @@ Pause
 "WEIGHTS C: B = A*C"→Str0
 "AI = COLUMN I OF A"→Str8
 prgmEVORES
+Goto M
+Lbl 4
+1→Y:prgmEVOVLD
+If Z≠1:Goto D
+prgmEVODOT
+6→dim(ʟMXV)
+P→ʟMXV(1):Q→ʟMXV(2)
+0→C
+For(K,1,M)
+If not(C) and [I](K,1)≠0:K→C
+End
+0→T
+If C:Then
+[G](C,1)→P:[H](C,1)→Q:[I](C,1)→R:[J](C,1)→S:4→O:prgmEVOFRAC
+P→ʟMXV(3):Q→ʟMXV(4)
+1→T
+For(K,1,M)
+[I](K,1)→P:[J](K,1)→Q:ʟMXV(3)→R:ʟMXV(4)→S:3→O:prgmEVOFRAC
+If P≠[G](K,1) or Q≠[H](K,1):0→T
+End
+End
+ClrHome
+ʟMXV(1)→P:ʟMXV(2)→Q:prgmEVOFMT
+Disp "U.V = "+Str9
+If not(C) or (T and ʟMXV(3)=0):Then
+Disp "A ZERO VECTOR IS INVOLVED:","0 IS ORTHOGONAL TO EVERY","VECTOR (AND 0 = 0U)"
+Else
+If T:Then
+ʟMXV(3)→P:ʟMXV(4)→Q:prgmEVOFMT
+If Q≠1:"("+Str9+")"→Str9
+Disp "PARALLEL: V = "+Str9+"U","(V IS A SCALAR MULTIPLE"," OF U)"
+If P>0:Disp "SAME DIRECTION (K > 0)"
+If P<0:Disp "OPPOSITE DIRECTIONS (K < 0)"
+End
+If ʟMXV(1)=0:Disp "ORTHOGONAL: U.V = 0"
+If not(T) and ʟMXV(1)≠0:Disp "NEITHER: U.V ≠ 0, SO NOT","ORTHOGONAL, AND V IS NOT A","SCALAR MULTIPLE OF U, SO","NOT PARALLEL"
+End
+If V:Disp "(APPROXIMATE)"
+Pause
+Goto M
+Lbl 5
+0→V:1→Z:prgmEVOLOAD
+If N≠2 and N≠4:Then
+ClrHome
+Disp "POINTS = COLUMNS OF A:","A = [P Q] OR [P Q R S]","(2 OR 4 COLUMNS)"
+Pause
+End
+If N≠2 and N≠4:Goto M
+ClrHome:0→ʟMXT(1)
+6→dim(ʟMXV)
+1→A:2→B:⁻1→X:1→Y:prgmEVOCOP
+2→C:prgmEVOVTX
+"PQ = Q - P = "+Str7→Str9:prgmEVOTXT
+2→A:prgmEVOCD
+P→ʟMXV(1):Q→ʟMXV(2)
+prgmEVORAD
+"LENGTH OF PQ = "+Str9→Str9:prgmEVOTXT
+If N=4:Then
+3→A:4→B:⁻1→X:1→Y:prgmEVOCOP
+4→C:prgmEVOVTX
+"RS = S - R = "+Str7→Str9:prgmEVOTXT
+4→A:prgmEVOCD
+P→ʟMXV(3):Q→ʟMXV(4)
+prgmEVORAD
+"LENGTH OF RS = "+Str9→Str9:prgmEVOTXT
+2→A:prgmEVOCD
+P→ʟMXV(5):Q→ʟMXV(6)
+1→U
+For(K,1,M)
+If [I](K,2)≠[I](K,4) or [J](K,2)≠[J](K,4):0→U
+End
+ʟMXV(5)→P:ʟMXV(6)→Q:P→R:Q→S:3→O:prgmEVOFRAC
+P→X:Q→Y
+ʟMXV(1)→P:ʟMXV(2)→Q:ʟMXV(3)→R:ʟMXV(4)→S:3→O:prgmEVOFRAC
+X=P and Y=Q and ʟMXV(5)>0→T
+If U:Then
+"SAME VECTOR: PQ = RS (SAME"→Str9:prgmEVOTXT
+"LENGTH AND SAME DIRECTION)"→Str9:prgmEVOTXT
+Else
+"NOT THE SAME VECTOR:"→Str9:prgmEVOTXT
+If ʟMXV(1)≠ʟMXV(3) or ʟMXV(2)≠ʟMXV(4):Then
+"- DIFFERENT LENGTHS"→Str9:prgmEVOTXT
+End
+If not(T):Then
+"- DIFFERENT DIRECTIONS"→Str9:prgmEVOTXT
+End
+End
+End
+If V:Then
+"(APPROXIMATE)"→Str9:prgmEVOTXT
+End
+Pause
 Goto M
 Lbl D
 ClrHome

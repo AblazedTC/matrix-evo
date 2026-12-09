@@ -1,6 +1,6 @@
 // EVOALG2 - Chapter 3 matrix algebra, page 2
 Lbl M
-Menu("MATRIX ALGEBRA 2/2","IDENTITY / ZERO",1,"INVERSE (STEPS)",2,"DETERMINANT (STEPS)",3,"MINOR AND COFACTOR",4,"COFACTOR MATRIX AND ADJ",5,"CRAMER'S RULE",6,"INVERTIBLE?",7,"BACK",0)
+Menu("MATRIX ALGEBRA 2/2","IDENTITY / ZERO",1,"INVERSE (STEPS)",2,"DETERMINANT (STEPS)",3,"MINOR AND COFACTOR",4,"COFACTOR MATRIX AND ADJ",5,"CRAMER'S RULE",6,"INVERTIBLE?",7,"ROW AND COLUMN VECTORS",8,"BACK",0)
 Lbl 1
 Menu("GENERATE","IDENTITY N X N",A,"ZERO M X N",B,"BACK",M)
 Lbl A
@@ -52,5 +52,25 @@ prgmEVOCRAM
 Goto M
 Lbl 7
 prgmEVOINVT
+Goto M
+Lbl 8
+prgmEVOPICK
+If not(Z):Goto M
+sub("ABR",Z,1)→Str3
+0→V:prgmEVOLOAD
+ClrHome:0→ʟMXT(1)
+[I]ᵀ→[I]:[J]ᵀ→[J]
+M→K:N→M:K→N
+For(C,1,N)
+prgmEVOVTX
+"ROW"+toString(C)+"("+Str3+") = "+Str7→Str9:prgmEVOTXT
+End
+[I]ᵀ→[I]:[J]ᵀ→[J]
+M→K:N→M:K→N
+For(C,1,N)
+prgmEVOVTX
+"COL"+toString(C)+"("+Str3+") = "+Str7→Str9:prgmEVOTXT
+End
+Pause
 Goto M
 Lbl 0

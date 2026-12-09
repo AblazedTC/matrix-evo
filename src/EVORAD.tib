@@ -1,0 +1,27 @@
+// EVORAD - Str9 = SQRT(P/Q) in simplest radical form: "3", "2/5", "2SQRT(3)", "SQRT(6)/3".
+// In: P/Q ≥ 0 in lowest terms.  Out: X = decimal value.  T = 1 when the root is
+// rational; P/Q is then the exact root.  Approximate input gives a decimal.
+// Clobbers: D R S T X Str9
+√(P/Q)→X
+0→T
+If V or PQ≥ᴇ10:Then
+toString(round(X,6))→Str9
+Return
+End
+PQ→R:1→S:2→D
+While D≤1000 and D²≤R
+If remainder(R,D²)=0:Then
+R/D²→R:SD→S
+Else
+D+1→D
+End
+End
+gcd(S,Q)→D
+S/D→S:Q/D→Q
+If R=1:Then
+S→P:1→T:prgmEVOFMT
+Return
+End
+"SQRT("+toString(R)+")"→Str9
+If S≠1:toString(S)+Str9→Str9
+If Q≠1:Str9+"/"+toString(Q)→Str9
