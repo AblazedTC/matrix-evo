@@ -17,16 +17,25 @@ If not(U):Then
 0→F:prgmEVOGS
 "U"→Str3
 End
+{M,N+1}→dim([I]):{M,N+1}→dim([J])
+For(K,1,M)
+[I](K,N)→[I](K,N+1):[J](K,N)→[J](K,N+1)
+End
 "XH = C1"+Str3+"1+..., WITH"→Str9:prgmEVOTXT
 "CI = (X."+Str3+"I)/("+Str3+"I."+Str3+"I)"→Str9:prgmEVOTXT
 6→dim(ʟMXV)
 For(A,1,E)
 A→B:prgmEVOCD
 If P≠0:Then
-P→ʟMXV(1):Q→ʟMXV(2)
-N→B:prgmEVOCD
+N+1→B:prgmEVODOTX
 P→ʟMXV(3):Q→ʟMXV(4)
-ʟMXV(1)→R:ʟMXV(2)→S:4→O:prgmEVOFRAC
+prgmEVOFMT
+"X."+Str3+toString(A)+" = "+Str6+" = "+Str9→Str9:prgmEVOTXT
+A→B:prgmEVODOTX
+P→ʟMXV(1):Q→ʟMXV(2)
+prgmEVOFMT
+Str3+toString(A)+"."+Str3+toString(A)+" = "+Str6+" = "+Str9→Str9:prgmEVOTXT
+ʟMXV(3)→P:ʟMXV(4)→Q:ʟMXV(1)→R:ʟMXV(2)→S:4→O:prgmEVOFRAC
 P→ʟMXV(5):Q→ʟMXV(6)
 prgmEVOFMT
 Str9→Str2
@@ -36,6 +45,12 @@ Str9→Str2
 Str1+Str9+" = "+Str2→Str9:prgmEVOTXT
 ⁻ʟMXV(5)→X:ʟMXV(6)→Y:N→B:prgmEVOCOP
 End
+End
+"Z = X-XH IS ORTHOGONAL TO H:"→Str9:prgmEVOTXT
+For(A,1,E)
+N→B:prgmEVODOTX
+prgmEVOFMT
+"Z."+Str3+toString(A)+" = "+Str6+" = "+Str9→Str9:prgmEVOTXT
 End
 For(K,1,M)
 [I](K,N)→[I](K,2):[J](K,N)→[J](K,2)

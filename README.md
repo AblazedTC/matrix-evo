@@ -22,7 +22,7 @@ MATRIX EVO 1.1              RREF STEP 2/3
 9:GUIDES, SETTINGS, EXIT    ENTER:NEXT  CLEAR:SKIP
 ```
 
-> **Status: beta.** Built and tested on a computer (file-format validation plus 111
+> **Status: beta.** Built and tested on a computer (file-format validation plus 112
 > simulator tests, including every question of three past exams). Running on a real TI-84 Evo has started: the `EVOTEST` device check
 > passes its six command checks. The screen, menu and key-code checks and full
 > menu testing on the device are still in progress. See
@@ -55,8 +55,11 @@ MATRIX EVO 1.1              RREF STEP 2/3
   a system in words (`X1 = 100+T`, vector form, how many solutions, and the range of T that keeps flows ≥ 0),
   outcomes for every b, row/column vectors, Ax two ways, parallel/orthogonal/neither, PQ vs RS,
   "is T linear?" from input/output data (with the standard matrix when it is), AB vs BA, FTLA dimensions
-- **Study guides:** 61 topics in 9 groups (systems, vectors, matrices, subspaces/FTLA, vector spaces,
-  transformations, Chapter 9, random walks, exam tips) with methods, answer templates and the menu path to the tool.
+- **Dot products written out:** the dot product and every Chapter 9 screen show the products, e.g.
+  `V1.V2 = 1(3)+2(-1)+(-1)(1) = 0`, so the work can be copied onto the exam
+- **Study guides:** 78 topics in 12 groups (systems, vectors, matrices, subspaces/FTLA, vector spaces,
+  transformations, Chapter 9, random walks, exam tips, and three HOW TO groups: step-by-step keys and
+  fill-in answers for each type of exam question) with methods, answer templates and the menu path to the tool.
   Printable copy: [docs/STUDY_GUIDE.md](docs/STUDY_GUIDE.md)
 - **Exact answers:** fractions such as `3/2` and `-1/2`, never guessed from decimals.
   If a number would exceed 10¹⁰, or you enter `√(2)`, the result is clearly marked
@@ -87,7 +90,7 @@ Requires Node.js 18+ and Python 3.10+; nothing to install.
 
 ```sh
 node tools/build.mjs            # src/*.tib -> dist/*.8xp2 (+ SHA256SUMS)
-python tests/test_matrix_evo.py # 111 tests, ~1 min
+python tests/test_matrix_evo.py # 112 tests, ~1 min
 python tools/gen_guides.py      # after editing guides/guides.txt
 node tools/build.mjs --zip      # release/MATRIX_EVO_RELEASE.zip
 ```
@@ -101,7 +104,7 @@ fails if:
 ### Repository layout
 
 ```text
-src/*.tib            TI-BASIC source, one file per program (83 programs)
+src/*.tib            TI-BASIC source, one file per program (87 programs)
 guides/guides.txt    study-guide text; tools/gen_guides.py makes src/EVOG*.tib and docs/STUDY_GUIDE.md
 tools/build.mjs      tokenizer/packager with validation
 tools/tivars/        tivars_lib_cpp (Evo branch) compiled to WebAssembly, MIT

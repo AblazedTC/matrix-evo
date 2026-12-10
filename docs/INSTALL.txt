@@ -4,8 +4,8 @@ MATRIX EVO 1.1 - INSTALLATION
 You need
   * a TI-84 Evo and its USB cable
   * TI Connect Evo  (https://connectevo.ti.com/)
-  * the files *.8xp2 from this package (83 programs, about 191 KB:
-    102 KB for the tools, 90 KB for the study guides EVOGUIDE and EVOG1-EVOG9)
+  * the files *.8xp2 from this package (87 programs, about 228 KB:
+    104 KB for the tools, 125 KB for the study guides EVOGUIDE and EVOG1-EVOG12)
 
 Install
   1. Connect the calculator and open TI Connect Evo.
@@ -13,7 +13,7 @@ Install
      calculator in TI Connect Evo, or use its "send to calculator" action).
      MATRIXEV calls the EVO... programs, so every file is required.
      Leave them in RAM (do not archive them).
-     Short on memory?  The guide programs (EVOGUIDE, EVOG1 ... EVOG9) are
+     Short on memory?  The guide programs (EVOGUIDE, EVOG1 ... EVOG12) are
      optional: everything else works without them, only MORE > STUDY GUIDES
      then stops with ERR:UNDEFINED.  The same text is in STUDY_GUIDE.md.
   3. Check the calculator: PRGM shows MATRIXEV, EVOTEST and the EVO... programs.

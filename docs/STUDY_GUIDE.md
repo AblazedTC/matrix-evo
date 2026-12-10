@@ -663,24 +663,28 @@ CALC: 8 CH 9 > 6 COMPLEMENT (basis of N(A^T)), then 4 PROJECT for the split.
 
 ### Ch 9 proofs, why
 
-x parallel to v (x = cv) means proj_v x = x:
+x parallel to v gives proj_v x = x. Write: x = cv for a scalar c, so
 
 ```text
 proj_v x = ((cv.v)/(v.v))v
-  = c(v.v)/(v.v) v = cv
+  = c(v.v)/(v.v) v = cv = x
 ```
 
-proj_v is linear: (x+y).v = x.v + y.v and (cx).v = c(x.v), so proj_v(x+y) = proj_v x + proj_v y and proj_v(cx) = c proj_v x. The same works for projH with each basis vector.
+Orthogonal nonzero set is independent. Write: if c1v1 + ... + ckvk = 0, dot with vi: the vj.vi terms are 0, leaving ci(vi.vi) = 0. vi.vi > 0, so every ci = 0.
 
-H perp is a subspace: 0.h = 0, and if x.h = 0 and y.h = 0 for every h in H then (x+y).h = 0 and (cx).h = c(x.h) = 0.
+Range of PH(x) = projH x is H: every projection is in H and PH(h) = h. Kernel is H perp: projH x = 0 exactly when x.ui = 0 for every orthogonal basis vector of H.
 
-Range of projH is H (every h in H projects to itself). Kernel of projH is H perp (projH x = 0 exactly when x.vi = 0 for every basis vector).
+proj_v is linear: (x+y).v = x.v + y.v and (cx).v = c(x.v), so proj_v(x+y) = proj_v x + proj_v y and proj_v(cx) = c proj_v x.
 
-The projection does not depend on which orthogonal basis of H is used: xH is the unique vector of H with x - xH orthogonal to H.
+H perp is a subspace: 0.h = 0, and if x.h = 0 and y.h = 0 then (x+y).h = 0 and (cx).h = 0.
 
-Weights from ci = (x.vi)/(vi.vi) only rebuild x when x is IN Span(S). If c1v1 + ... + ckvk is not x, then x is not in Span(S), and the sum is projH x instead.
+projH x does not depend on the orthogonal basis: xH is the unique vector of H with x - xH orthogonal to H.
 
-FTLA: (RS(A)) perp = N(A) and (CS(A)) perp = N(A^T). R^n = RS(A) (+) N(A): every vector splits uniquely into one piece from each.
+ci = (x.vi)/(vi.vi) only rebuilds x when x is in Span(S), otherwise the sum is projH x.
+
+n orthogonal nonzero vectors in R^n are a basis of R^n.
+
+FTLA: (RS(A)) perp = N(A), (CS(A)) perp = N(A^T).
 
 ### Least squares
 
@@ -872,3 +876,310 @@ APPROX means a decimal was involved (square roots or huge numbers); otherwise ev
 Text screens pause after 9 lines: press ENTER to continue.
 
 SQRT(19) means the square root of 19.
+
+## 10. How To: Span, Spaces
+
+### Setup: enter, columns
+
+Enter a matrix: 6 MATRIX EDITOR > A or B > ENTER > 3 RESIZE (rows, cols) > ENTER > 1 ENTER ALL CELLS (across each row, ENTER after each) > ENTER > 7 SAVE.
+
+Negatives: the (-) key. Fractions: 4/3.
+
+Any vector becomes a column:
+
+- R^n: as it is.
+- Matrices: read across the rows, [a b, c d] becomes (a,b,c,d).
+- Polynomials: the coefficients, 3 + 2t - t^2 becomes (3,2,-1). Put 0 for a missing power.
+- Sequences: the first 6 or so terms.
+
+Use the same order for every vector in the problem.
+
+### Is v in the span?
+
+A = the spanning vectors as columns, side by side. B = the vector v you test.
+
+CALC: 4 SYSTEMS > 5 WRITE-UP > 1 [A:B] shows the augmented matrix and its rref (your work).
+
+Shortcut: 3 VECTORS > 8 MORE > 3 SPAN MEMBERSHIP.
+
+Read the result:
+
+- A row 0 ... 0 1 (0 = 1), NONE: v is NOT in the span.
+- A solution x1, x2, ...: v IS in the span, v = x1v1 + x2v2 + ... (the weights; for a basis they are [v]B).
+- Infinitely many: v is in the span, the set is dependent.
+
+Why: v in the span means weights with x1v1 + x2v2 + ... = v exist, which is the system Ax = v.
+
+Write (yes): v is in Span{...} because x1v1 + x2v2 = v has the solution x1 = __, x2 = __, so v = __v1 + __v2.
+
+Write (no): v is not in Span{...} because the system is inconsistent: its augmented matrix reduces to a row [0 ... 0 1], 0 = 1.
+
+### Matrices, polynomials
+
+Setup once: calculator A = each given matrix or polynomial as a column. Calculator B = the one you test (C).
+
+The calculator's A and B are NOT the exam's A and B.
+
+Exam 3:
+
+```text
+A = [3 0, 1 3]
+B = [1 -1, 2 0]
+C = [-5 2, -5 -3]
+```
+
+give
+
+```text
+calc A = [3  1]
+         [0 -1]
+         [1  2]
+         [3  0]
+calc B = (-5,2,-5,-3)
+```
+
+Independent? 5 SUBSPACES > 1 INDEPENDENCE > A: yes when every column has a pivot (rank = number of vectors).
+
+Two vectors: independent because neither is a scalar multiple of the other.
+
+Dimension of the span: 5 SUBSPACES > 2 SPAN > A (= number of pivot columns). Write: dim = 2 because the basis {A, B} has two vectors.
+
+C in the span? 4 SYSTEMS > 5 WRITE-UP > 1 [A:B] (see Is v in the span?). Exam 3: rref [1 0 -1, 0 1 -2, 0 0 0, 0 0 0], so C = -1A + (-2)B.
+
+[C]B: 5 SUBSPACES > 7 COORDINATES [X]B, the same weights in basis order: [C]B = (-1,-2).
+
+### Sequences R^infinity
+
+A = the first 6 terms of each basis sequence as columns. Exam 3: a = (1,0,1,0,...), b = (0,1,0,1,...):
+
+```text
+A = [1 0, 0 1, 1 0,
+     0 1, 1 0, 0 1]
+```
+
+ENTER ALL CELLS: 1 0 0 1 1 0 0 1 1 0 0 1.
+
+Build c from [c]B = (k1,k2): B = (k1,k2), 2 ALGEBRA > 5 A*X. The 2nd screen shows k1COL1(A)+k2COL2(A) = (...).
+
+Write: c = 1a + 2b = (1,0,1,...) + 2(0,1,0,...) = (1,2,1,2,1,...). Add the ... yourself.
+
+Is d in the span? B = the first 6 terms of d, then 4 SYSTEMS > 5 WRITE-UP > 1 [A:B].
+
+NONE (0 = 1): d is not in Span{a, b}. Name two entries that conflict, e.g. entry 1 needs x1 = 1 but entry 3 needs x1 = 3.
+
+A no from a few terms is a full proof. A yes needs words: why the same weights work for every term.
+
+## 11. How To: Transforms
+
+### T not linear (data)
+
+A = the inputs as columns, B = the outputs as columns in the SAME order.
+
+CALC: 7 TRANSFORMS > 8 LINEAR? T FROM DATA. It finds an input that is a combination of others (x3 = x1 + x2) or a zero input with a nonzero output.
+
+Write: A linear T must satisfy T(x + y) = T(x) + T(y). Since x3 = x1 + x2, linearity would give T(x3) = T(x1) + T(x2) = (__). But T(x3) = (__), so T is not linear.
+
+Formula test: T(0) must be 0. A constant term, a square or a product of variables means not linear.
+
+No conflict and the inputs span R^n: it gives the standard matrix (saved as R).
+
+### Matrix of T, formula
+
+T: R^n to R^m gives an m x n matrix.
+
+Column j of A = T(ej): plug e1 = (1,0,..), e2 = (0,1,..), ... into the formula.
+
+Faster: row i of A = the coefficients of x1, x2, ... in output entry i (0 for a missing one).
+
+Exam 3: T(x1,x2) = (x1/2 + x2/2, x1/2 + x2/2). T(e1) = (1/2,1/2), T(e2) = (1/2,1/2), so A = [1/2 1/2, 1/2 1/2].
+
+Write: T(e1) = (__), T(e2) = (__). The columns of A are T(e1) and T(e2), so A = [__].
+
+Check: B = a test input, 7 > 1 IMAGE T(X) must match the formula.
+
+R^2 rotation, reflection, projection, dilation, shear: 7 > 6 STANDARD MATRICES builds A.
+
+### T from T(e1)..T(en)
+
+The given outputs ARE the columns: column j of A = T(ej), written top to bottom. Nothing to compute.
+
+Exam 3: T(e1) = (0,0), T(e2) = (-3,-3), T(e3) = (3,-1), T(e4) = (0,0):
+
+```text
+A = [0 -3  3 0]
+    [0 -3 -1 0]
+```
+
+Why: x = x1e1 + ... + xnen, so T(x) = x1T(e1) + ... + xnT(en) = Ax (Ax is the same combination of the columns).
+
+Check: B = e2, 7 > 1 IMAGE T(X) gives T(e2) back.
+
+Write: Since T is linear, T(x) = x1T(e1) + ... + xnT(en) = Ax where the columns of A are T(e1), ..., T(en), so A = [__].
+
+### Images, 1-1, onto
+
+Images: B = the inputs as columns. 2 ALGEBRA > 4 A*B gives them all (column j = T(input j)). One input: 7 > 1 IMAGE T(X).
+
+Pictures: arrows from the origin to each input and its image.
+
+7 TRANSFORMS > 3 ONTO / ONE-TO-ONE > A.
+
+- Onto R^m: a pivot in every row (rank = m).
+- One-to-one: a pivot in every column (rank = n), ker T = {0}.
+- Quick no: more rows than columns cannot be onto. More columns than rows cannot be one-to-one.
+- Two different inputs with the same output: not one-to-one.
+
+rref as work: 1 ROW REDUCTION > 2 RREF WITH STEPS > A.
+
+Write: Every row of A has a pivot, so T maps R^n onto R^m. / Not every column of A has a pivot (columns __ have none), so T is not one-to-one.
+
+### Range and kernel
+
+CALC: 7 TRANSFORMS > 2 RANGE AND KERNEL > A, then ENTER through: the dimensions, a basis of ker T (FREE: lists the free variables), a basis of Range T (the pivot columns of A).
+
+rref as work: 1 ROW REDUCTION > 2 RREF WITH STEPS > A.
+
+Range basis = pivot columns of the ORIGINAL A, not of the rref. One kernel vector per free variable. Kernel only 0: ker T = {0} and T is one-to-one.
+
+Exam 3: rref [1 1, 0 0], Range(T) = Span{(1/2,1/2)} = Span{(1,1)}, ker(T) = Span{(-1,1)}.
+
+Write: rref(A) = [__]. The pivot columns of A are a basis for Range(T) = CS(A), so Range(T) = Span{__}. The rref gives __ with __ free, so every x in ker(T) is t(__) and ker(T) = Span{__}.
+
+### Invertible T, T^-1
+
+T(x): B = x, 2 ALGEBRA > 5 A*X. The 2nd screen shows x1COL1(A) + x2COL2(A) = ... (your work).
+
+Invertible? 2 ALGEBRA > 8 MORE > 2 INVERSE (STEPS): [A : I] row reduces to [I : A^-1], saved as R. Or 7 > 3 ONTO / ONE-TO-ONE says INVERTIBLE.
+
+Write: T is invertible because A is invertible: [A : I] reduces to [I : A^-1]. The matrix of T^-1 is A^-1 = [__].
+
+NO INVERSE: T is not invertible because rref(A) is not I (a column has no pivot). Only square A can be invertible.
+
+T^-1(y): 6 EDITOR > A > ENTER > COPY FROM A/B/R > R > SAVE puts A^-1 in A. B = y, then 2 > 5 A*X.
+
+Check: if T(x) = y then T^-1(y) = x. Write: Yes. T(2,1) = (11,14), so T^-1 sends (11,14) back to (2,1), and it does.
+
+Exam 3: A = [4 3, 5 4], A^-1 = [4 -3, -5 4].
+
+### AB vs BA, commute
+
+T o S = do S first, then T. Its matrix is AT AS (the right factor acts first).
+
+Geometry (no matrices): follow e1 (or e2) through both orders, one step at a time. Different end vectors: different maps, so AT AS is not AS AT. Draw both paths.
+
+Exam 3: project onto x2 axis then rotate 90: e1 to 0 to 0. Rotate then project: e1 to (0,1) to (0,1). Different, so A90 AP is not AP A90.
+
+Matrices: see guide 6 > Rotation, projection, or 7 > 6 STANDARD MATRICES: rotation asks COS and SIN (90: 0 and 1), reflect/project ask a direction D (x2 axis: (0,1)).
+
+Move R into A or B: 6 EDITOR > A > ENTER > COPY FROM A/B/R > R > SAVE.
+
+A = the map done SECOND, B = the one done FIRST, then 7 > 5 COMPOSITION: both products and ORDER MATTERS, or HERE AT*AS = AS*AT.
+
+Equal: two rotations always commute, and a dilation commutes with everything.
+
+## 12. How To: Ch 9
+
+### Dot product work
+
+Dot product: multiply matching entries, then add.
+
+```text
+(1,2,-1).(3,-1,1)
+= 1(3)+2(-1)+(-1)(1)
+= 3 - 2 - 1 = 0
+```
+
+The calculator writes every product out (copy it as work): 3 VECTORS > 4 DOT PRODUCT, and every screen of menu 8 CH 9.
+
+Orthogonal set? A = the vectors as columns, 8 CH 9 > 1 ORTHOGONAL SET TEST > A. It shows every vi.vj and vi.vi.
+
+Write: v1.v2 = 1(3) + 2(-1) + (-1)(1) = 0, so S is an orthogonal set (check every pair).
+
+### Weights, orthog. basis
+
+For an ORTHOGONAL basis, no row reduction:
+
+```text
+ci = (x.vi)/(vi.vi)
+```
+
+CALC: A = v1, v2, ... as columns, B = x. 8 CH 9 > 3 COORDS shows x.vi, vi.vi and each ci, then the check.
+
+EXACTLY, SO [X]B = C: x is in the span and these are the weights.
+
+X IS NOT IN SPAN: the weights do not rebuild x. Then c1v1 + ... is projH x instead.
+
+Not orthogonal: use Is v in the span? (row reduce) instead.
+
+Write: Since S is an orthogonal basis, ci = (x.vi)/(vi.vi): c1 = __, c2 = __, c3 = __. So x = __v1 + __v2 + __v3. Check: (add them up) = x.
+
+Exam 4: x = (6,1,-2), S = {(1,1,1), (1,-2,1), (1,0,-1)}: c = 5/3, 1/3, 4.
+
+### Projection on a line
+
+proj_v x = ((x.v)/(v.v)) v, z = x - proj_v x.
+
+CALC: A = v (one column), B = x, 8 CH 9 > 4 PROJECT. XH = proj_v x = the closest point on the line, Z, CHECK Z.XH = 0, DIST = NORM(Z) = the distance.
+
+Line ax + by = 0: v = any point on it except 0. Solve for y, plug in x = 1: 3x - y = 0 gives y = 3x, so v = (1,3).
+
+Fraction? 2x + 3y = 0: x = 3 gives v = (3,-2). Shortcut: v = (-b, a).
+
+Point P = (p1,p2) becomes x = (p1,p2).
+
+Write: proj_v x = (__/__)(__) = (__). z = x - proj_v x = (__), and z.proj_v x = __ = 0, so z is orthogonal to proj_v x.
+
+Closest point: L is parallel to v = (__). proj_v x = (__), so the closest point on L to P is (__), and the distance is norm(z) = SQRT(__).
+
+A parallel w = cv gives the same projection (same line, the c cancels).
+
+### Projection onto H
+
+A = the basis of H as columns, B = x. 8 CH 9 > 4 PROJECT: each x.vi, vi.vi and ci, then Z.VI = 0 for every basis vector, XH, Z and the distance.
+
+Not orthogonal: Gram-Schmidt runs first (the formula needs an orthogonal basis).
+
+```text
+xH = (x.u1/u1.u1)u1
+   + (x.u2/u2.u2)u2
+```
+
+Write: xH = projH x = (__)u1 + (__)u2 = (__), z = x - xH = (__). Check: z.u1 = 0 and z.u2 = 0, so z is orthogonal to H. The distance from x to H is norm(z).
+
+Another orthogonal basis of H: put it in A, keep B, PROJECT again. XH must be the same (the weights change).
+
+Write: Using C, projH x = (__), the same xH. The projection does not depend on which orthogonal basis of H is used.
+
+Exam 4: u1 = (1,1,0,1), u2 = (1,-1,1,0), x = (5,1,2,0): xH = (4,0,2,2), z = (1,1,0,-2), distance SQRT(6).
+
+### H perp: dim, basis
+
+H perp (read H perp) = every vector orthogonal to all of H. Enough: dot product 0 with each basis vector.
+
+dim H + dim H perp = n.
+
+CALC: A = the basis of H as columns, 8 CH 9 > 6 COMPLEMENT: the dimension, then a basis (saved as R). Clear fractions by multiplying.
+
+rref as work: enter the basis vectors of H as ROWS, 1 ROW REDUCTION > 2 RREF WITH STEPS.
+
+Write: dim H perp = n - dim H = __. y is in H perp when y.u1 = 0 and y.u2 = 0, the null space of [u1, u2] (rows). Its rref is [__], so __ with __ free, giving the basis {__}.
+
+H = a line in R^2: H = Span{(a,b)} gives H perp = Span{(-b,a)}. (2,1) gives (-1,2).
+
+Write: (x1,x2).(a,b) = 0 means ax1 + bx2 = 0, so every solution is a multiple of (-b,a).
+
+The z from a projection onto H is always in H perp.
+
+### Split x = xH + xHperp
+
+Way 1, two projections: A = basis of H, B = x, 8 > 4 PROJECT: XH and Z = xHperp. For projHperp x as its own projection: A = basis of H perp, PROJECT again.
+
+Check: the two parts add to x.
+
+Way 2, augmented matrix: A = [basis of H, basis of H perp] as columns, B = x, 4 SYSTEMS > 5 WRITE-UP > 1 [A:B]. The weights on the H vectors build xH, the rest build xHperp.
+
+Why: the two bases together are a basis of R^n.
+
+Exam 4: H = Span{(2,1)}, x = (3,4). projH x = (10/5)(2,1) = (4,2), projHperp x = (5/5)(-1,2) = (-1,2), sum (3,4).
+
+Augmented: [2 -1 3, 1 2 4] reduces to [1 0 2, 0 1 1], so xH = 2(2,1) and xHperp = 1(-1,2).

@@ -9,16 +9,16 @@ If not(Z):Goto M
 ClrHome:0→ʟMXT(1)
 1→U:1→F:0→E
 For(A,1,N)
-A→B:prgmEVOCD
+A→B:prgmEVODOTX
 If P=0:1→E
 If P≠1 or Q≠1:0→F
 prgmEVOFMT
-"V"+toString(A)+".V"+toString(A)+" = "+Str9→Str9:prgmEVOTXT
+"V"+toString(A)+".V"+toString(A)+" = "+Str6+" = "+Str9→Str9:prgmEVOTXT
 For(B,A+1,N)
-prgmEVOCD
+prgmEVODOTX
 If P≠0:0→U
 prgmEVOFMT
-"V"+toString(A)+".V"+toString(B)+" = "+Str9→Str9:prgmEVOTXT
+"V"+toString(A)+".V"+toString(B)+" = "+Str6+" = "+Str9→Str9:prgmEVOTXT
 End
 End
 If E:Then
@@ -59,7 +59,9 @@ ClrHome:0→ʟMXT(1)
 0→E
 For(A,1,N)
 A→C:prgmEVOVTX
-A→B:prgmEVOCD
+A→B:prgmEVODOTX
+prgmEVOFMT
+"V"+toString(A)+".V"+toString(A)+" = "+Str6+" = "+Str9→Str9:prgmEVOTXT
 If P=0:Then
 "V"+toString(A)+" = 0: NO UNIT VECTOR"→Str9:prgmEVOTXT
 Else
@@ -95,16 +97,24 @@ If W or N-ʟMXA(2)≠1:Goto D
 N-1→E
 prgmEVOORTC
 If not(U):Goto M
+{M,N+1}→dim([I]):{M,N+1}→dim([J])
+For(K,1,M)
+[I](K,N)→[I](K,N+1):[J](K,N)→[J](K,N+1)
+End
 ClrHome:0→ʟMXT(1)
 "CI = (X.VI)/(VI.VI)"→Str9:prgmEVOTXT
 {E,1}→dim([G]):{E,1}→dim([H])
 6→dim(ʟMXV)
 For(A,1,E)
-A→B:prgmEVOCD
-P→ʟMXV(1):Q→ʟMXV(2)
-N→B:prgmEVOCD
+N+1→B:prgmEVODOTX
 P→ʟMXV(3):Q→ʟMXV(4)
-ʟMXV(1)→R:ʟMXV(2)→S:4→O:prgmEVOFRAC
+prgmEVOFMT
+"X.V"+toString(A)+" = "+Str6+" = "+Str9→Str9:prgmEVOTXT
+A→B:prgmEVODOTX
+P→ʟMXV(1):Q→ʟMXV(2)
+prgmEVOFMT
+"V"+toString(A)+".V"+toString(A)+" = "+Str6+" = "+Str9→Str9:prgmEVOTXT
+ʟMXV(3)→P:ʟMXV(4)→Q:ʟMXV(1)→R:ʟMXV(2)→S:4→O:prgmEVOFRAC
 P→ʟMXV(5):Q→ʟMXV(6)
 P→[G](A,1):Q→[H](A,1)
 prgmEVOFMT
@@ -115,6 +125,7 @@ Str9→Str2
 Str1+Str9+" = "+Str2→Str9:prgmEVOTXT
 ⁻ʟMXV(5)→X:ʟMXV(6)→Y:N→B:prgmEVOCOP
 End
+{M,N}→dim([I]):{M,N}→dim([J])
 N→A:N→B:prgmEVOCD
 If P=0:Then
 "CHECK: C1V1+...+CKVK = X"→Str9:prgmEVOTXT

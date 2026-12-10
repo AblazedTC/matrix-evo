@@ -151,35 +151,35 @@ Goto M
 Lbl 7
 Lbl G1
 ClrHome
-Disp "x parallel to v (x = cv) means","proj_v x = x:","  proj_v x = ((cv.v)/(v.v))v","    = c(v.v)/(v.v) v = cv","proj_v is linear: (x+y).v =","x.v + y.v and (cx).v = c(x.v),","so proj_v(x+y) = proj_v x +","proj_v y and proj_v(cx) = c","proj_v x. The same works for"
+Disp "x parallel to v gives proj_v x","= x. Write: x = cv for a","scalar c, so","  proj_v x = ((cv.v)/(v.v))v","    = c(v.v)/(v.v) v = cv = x","Orthogonal nonzero set is","independent. Write: if c1v1 +","... + ckvk = 0, dot with vi:","the vj.vi terms are 0, leaving"
 Output(10,1,"1/5 ENTER:NEXT <:BACK CLR:EXIT")
 prgmEVOGK
 If K=45:Goto M
 If K=24:Goto M
 Lbl G2
 ClrHome
-Disp "projH with each basis vector."
+Disp "ci(vi.vi) = 0. vi.vi > 0, so","every ci = 0.","Range of PH(x) = projH x is H:","every projection is in H and","PH(h) = h. Kernel is H perp:","projH x = 0 exactly when x.ui","= 0 for every orthogonal basis","vector of H.","proj_v is linear: (x+y).v ="
 Output(10,1,"2/5 ENTER:NEXT <:BACK CLR:EXIT")
 prgmEVOGK
 If K=45:Goto M
 If K=24:Goto G1
 Lbl G3
 ClrHome
-Disp "H perp is a subspace: 0.h = 0,","and if x.h = 0 and y.h = 0 for","every h in H then (x+y).h = 0","and (cx).h = c(x.h) = 0.","Range of projH is H (every h","in H projects to itself).","Kernel of projH is H perp","(projH x = 0 exactly when x.vi","= 0 for every basis vector)."
+Disp "x.v + y.v and (cx).v = c(x.v),","so proj_v(x+y) = proj_v x +","proj_v y and proj_v(cx) = c","proj_v x.","H perp is a subspace: 0.h = 0,","and if x.h = 0 and y.h = 0","then (x+y).h = 0 and (cx).h =","0.","projH x does not depend on the"
 Output(10,1,"3/5 ENTER:NEXT <:BACK CLR:EXIT")
 prgmEVOGK
 If K=45:Goto M
 If K=24:Goto G2
 Lbl G4
 ClrHome
-Disp "The projection does not depend","on which orthogonal basis of H","is used: xH is the unique","vector of H with x - xH","orthogonal to H.","Weights from ci =","(x.vi)/(vi.vi) only rebuild x","when x is IN Span(S). If c1v1","+ ... + ckvk is not x, then x"
+Disp "orthogonal basis: xH is the","unique vector of H with x - xH","orthogonal to H.","ci = (x.vi)/(vi.vi) only","rebuilds x when x is in","Span(S), otherwise the sum is","projH x.","n orthogonal nonzero vectors","in R^n are a basis of R^n."
 Output(10,1,"4/5 ENTER:NEXT <:BACK CLR:EXIT")
 prgmEVOGK
 If K=45:Goto M
 If K=24:Goto G3
 Lbl G5
 ClrHome
-Disp "is not in Span(S), and the sum","is projH x instead.","FTLA: (RS(A)) perp = N(A) and","(CS(A)) perp = N(A^T). R^n =","RS(A) (+) N(A): every vector","splits uniquely into one piece","from each."
+Disp "FTLA: (RS(A)) perp = N(A),","(CS(A)) perp = N(A^T)."
 Output(10,1,"5/5 ENTER:DONE <:BACK")
 prgmEVOGK
 If K=45:Goto M

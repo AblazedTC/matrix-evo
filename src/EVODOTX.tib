@@ -1,0 +1,16 @@
+// EVODOTX - P/Q = (column A).(column B) of the workspace [I]/[J] (M rows), like EVOCD,
+// and Str6 = the products written out for the exam work, e.g. "1(3)+2(⁻1)+(⁻1)(1)".
+// Clobbers: K O R S X Y G H Str6 Str9
+0→X:1→Y
+For(K,1,M)
+[I](K,A)→P:[J](K,A)→Q:prgmEVOFMT
+If P<0 or Q≠1:"("+Str9+")"→Str9
+If K=1:Str9→Str6
+If K>1:Str6+"+"+Str9→Str6
+[I](K,B)→P:[J](K,B)→Q:prgmEVOFMT
+Str6+"("+Str9+")"→Str6
+[I](K,A)→P:[J](K,A)→Q:[I](K,B)→R:[J](K,B)→S:3→O:prgmEVOFRAC
+X→R:Y→S:1→O:prgmEVOFRAC
+P→X:Q→Y
+End
+X→P:Y→Q

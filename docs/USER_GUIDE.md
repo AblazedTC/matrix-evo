@@ -236,10 +236,10 @@ squares, H = Col(A) and x = B.
 
 | Item | What it does |
 |---|---|
-| ORTHOGONAL SET TEST | Every vᵢ·vⱼ and vᵢ·vᵢ; orthogonal set (needs nonzero vectors), so independent and an orthogonal basis of its span; orthonormal or not |
+| ORTHOGONAL SET TEST | Every vᵢ·vⱼ and vᵢ·vᵢ with the products written out (`V1.V2 = 1(3)+2(-1)+(-1)(1) = 0`); orthogonal set (needs nonzero vectors), so independent and an orthogonal basis of its span; orthonormal or not |
 | NORMALIZE (ORTHONORMAL) | ‖vᵢ‖ in simplest radical form (`SQRT(3)`, `2SQRT(17)`), uᵢ = vᵢ/‖vᵢ‖ written exactly as `(1/SQRT(3))(1,1,1)`; R holds the unit vectors (APPROX when a root is irrational) |
-| COORDS, ORTHOG. BASIS | cᵢ = (x·vᵢ)/(vᵢ·vᵢ) for each basis vector, then checks c₁v₁+…+cₖvₖ = x. Refuses a basis that is not orthogonal |
-| PROJECT X=B ONTO COL(A) | Line (one column) or subspace. Non-orthogonal columns go through Gram-Schmidt first. Prints each coefficient, x_H, z = x − x_H, the check z·x_H = 0 and the distance ‖z‖ exactly. R = [x_H z] |
+| COORDS, ORTHOG. BASIS | x·vᵢ and vᵢ·vᵢ written out, cᵢ = (x·vᵢ)/(vᵢ·vᵢ) for each basis vector, then checks c₁v₁+…+cₖvₖ = x. Refuses a basis that is not orthogonal |
+| PROJECT X=B ONTO COL(A) | Line (one column) or subspace. Non-orthogonal columns go through Gram-Schmidt first. Dot products written out, and z·uᵢ = 0 checked for every basis vector. Prints each coefficient, x_H, z = x − x_H, the check z·x_H = 0 and the distance ‖z‖ exactly. R = [x_H z] |
 | GRAM-SCHMIDT (STEPS) | uⱼ = vⱼ − Σ ((vⱼ·uᵢ)/(uᵢ·uᵢ)) uᵢ with every coefficient (`U2 = V2+(1/7)U1`) and every uⱼ; dependent vectors are dropped. R = orthogonal basis; then the basis scaled to whole numbers |
 | COMPLEMENT H PERP | H = Col(A): H⊥ = N(Aᵀ), dimensions and a basis |
 | LEAST SQUARES AX=B | Shows the normal equations [AᵀA : Aᵀb] and solves them |
@@ -259,9 +259,11 @@ Random walks: A is the transition matrix. Column j holds the probabilities of wa
 
 ### 9 Guides, settings, exit
 
-`STUDY GUIDES`: 9 groups (systems and row reduction, vectors and span, matrices and Ax,
+`STUDY GUIDES`: 12 groups (systems and row reduction, vectors and span, matrices and Ax,
 subspaces/bases/FTLA, vector spaces, linear transformations, Chapter 9, random walks, exam tips and
-a tool map per exam), 61 topics on two menu pages (`MORE GUIDES...`). Each topic gives the method, answer templates in complete
+a tool map per exam, and three HOW TO groups: span and vector spaces, transformations, Chapter 9),
+78 topics on two menu pages (`MORE GUIDES...`). The HOW TO topics are organized by type of exam question:
+the exact keys, what each screen means, and fill-in-the-blank answer sentences. Each topic gives the method, answer templates in complete
 sentences and the menu path to the tool (`CALC: 4 SYSTEMS > 5 WRITE-UP`). Keys: any key =
 next page, `←` = previous page, `CLEAR` = back to the topic list. The same text, for
 printing: [STUDY_GUIDE.md](STUDY_GUIDE.md).

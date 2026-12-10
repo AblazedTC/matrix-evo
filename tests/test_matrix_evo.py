@@ -1008,10 +1008,10 @@ def ch9_orthogonal_set_test():
     V = transpose(M([3, 0, -3, 1], [2, 1, 1, -3], [1, 5, 2, 3]))
     s = Session(A=V).run(ORTH, menu(1), menu(1), *ORTH_OUT)
     s.saw("YES: AN ORTHOGONAL SET")
-    s.saw("V1.V3 = 0")
+    s.saw("V1.V3 = 3(1)+0(5)+(⁻3)(2)+1(3)\n = 0")
     s.saw("NOT ORTHONORMAL")
     s = Session(A=transpose(M([1, -1, 3], [-1, 2, 1], [6, 3, -1]))).run(ORTH, menu(1), menu(1), *ORTH_OUT)
-    s.saw("V2.V3 = ⁻1")
+    s.saw("V2.V3 = (⁻1)(6)+2(3)+1(⁻1) =\n⁻1")
     s.saw("NO: NOT AN ORTHOGONAL SET")
     s = Session(A=col(1, 0, -3, 0)).run(ORTH, menu(1), menu(1), *ORTH_OUT)
     s.saw("(ONE NONZERO VECTOR)")
@@ -1062,6 +1062,29 @@ def ch9_textbook_exercises():
     S = transpose(M([1, 8, 1], [-2, 1, -6]))
     s = Session(A=S, B=col(-2, -2, 6)).run(ORTH, menu(3), OK, *ORTH_OUT)
     s.saw("X IS NOT IN SPAN(V1..VK):")
+
+
+@test
+def dot_products_written_out():
+    # Practice Exam 4: the products are shown so they can be copied as work
+    S = M([1, 3], [2, -1], [-1, 1])
+    s = Session(A=S).run(ORTH, menu(1), menu(1), *ORTH_OUT)
+    s.saw("V1.V2 = 1(3)+2(⁻1)+(⁻1)(1) = 0")
+    s.saw("V1.V1 = 1(1)+2(2)+(⁻1)(⁻1) = 6")
+    s = Session(A=S, B=col(5, 3, -1)).run(ORTH, menu(3), OK, *ORTH_OUT)
+    s.saw("X.V1 = 1(5)+2(3)+(⁻1)(⁻1) = 12")
+    s.saw("X.V2 = 3(5)+(⁻1)(3)+1(⁻1) =")   # the original x, not the remainder
+    eq(s.R, col(2, 1))
+    A = M([1, 1], [1, -1], [0, 1], [1, 0])
+    s = Session(A=A, B=col(5, 1, 2, 0)).run(ORTH, menu(4), OK, *ORTH_OUT)
+    s.saw("X.V2 = 1(5)+(⁻1)(1)+1(2)+")
+    s.saw("Z.V1 = 1(1)+1(1)+0(0)+1(⁻2) =")
+    eq(s.R, M([4, 1], [0, 1], [2, 0], [2, -2]))
+    s = Session(A=col(1, 1, 1)).run(ORTH, menu(2), menu(1), OK, *ORTH_OUT)
+    s.saw("V1.V1 = 1(1)+1(1)+1(1) = 3")
+    s = Session(A=col(1, 2, -1), B=col(3, -1, 1)).run(menu(3), menu(4), menu(9), EXIT)
+    s.saw("U.V = 1(3)+2(⁻1)+(⁻1)(1) = 0")
+    eq(s.R, M([0]))
 
 
 

@@ -36,12 +36,21 @@ Goto M
 Lbl 4
 1→Y:prgmEVOVLD
 If Z≠1:Goto D
-prgmEVODOT
+{M,2}→dim([I]):{M,2}→dim([J])
+For(K,1,M)
+[G](K,1)→[I](K,2):[H](K,1)→[J](K,2)
+End
+ClrHome:0→ʟMXT(1)
+"U.V = U1V1+U2V2+..."→Str9:prgmEVOTXT
+1→A:2→B:prgmEVODOTX
 prgmEVOFMT
-ClrHome
-Disp "U.V = U1V1+U2V2+...","U.V = "+Str9
-If P=0:Disp "U AND V ARE ORTHOGONAL"
-If V:Disp "(APPROXIMATE)"
+"U.V = "+Str6+" = "+Str9→Str9:prgmEVOTXT
+If P=0:Then
+"U AND V ARE ORTHOGONAL"→Str9:prgmEVOTXT
+End
+If V:Then
+"(APPROXIMATE)"→Str9:prgmEVOTXT
+End
 Pause
 prgmEVOSCAL
 Goto M

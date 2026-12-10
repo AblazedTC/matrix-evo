@@ -32,10 +32,10 @@ Verified off-device
   match the source exactly, and every token word must appear in the Evo
   token table (EvoTokens.inc). The build fails otherwise.  This caught
   characters the Evo cannot store in strings (| & ; and the -> arrow).
-* Program logic. All 83 programs run in a TI-BASIC simulator
+* Program logic. All 87 programs run in a TI-BASIC simulator
   (tools/tibsim.py: 14-digit decimal arithmetic, 10x31 home screen, Menu(
   limited to 9 items, no Goto/Menu( out of open blocks, no empty lists).
-  tests/test_matrix_evo.py drives them through the real menus: 111 tests,
+  tests/test_matrix_evo.py drives them through the real menus: 112 tests,
   including the plan's reference table, 150 random matrices checked
   against exact Fraction arithmetic (RREF, pivots, rank, det, lowest terms),
   25 random inverse/null-space cases, editor/cancel behavior, error
@@ -67,7 +67,7 @@ Must be confirmed on the device (EVOTEST covers 1-9)
        cofactor matrix + adjugate ~87,000 (shows a progress counter)
     Time these on the device. The plan's target is that common 6x6 workloads
     feel practical.
-13. Memory. 83 programs (~191 KB, of which ~90 KB are the optional study
+13. Memory. 87 programs (~228 KB, of which ~125 KB are the optional study
     guides) plus about 6 KB of lists; [G]-[J] up to 6x12.
 14. Lowercase letters in strings (the study guides use them).  They are in
     the Evo token table and round-trip through the build; confirm they
